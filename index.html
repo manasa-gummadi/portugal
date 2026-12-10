@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portugal, Dec 12–20</title>
+<meta name="claude:search" content="A day-by-day itinerary for a group trip to Porto, the Douro Valley and Lisbon in December. Readers open each day for a timed plan, then check stays, the booking list, prices and places to see. Photo cards with a sticky section bar. Also a travel planner or trip schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
@@ -272,7 +273,7 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
   <header>
     <div class="eyebrow">Group trip · 10 people · an Airbnb in each city</div>
     <h1>Portugal, Dec 12–20</h1>
-    <p class="updated">Updated Nov 30, 2026</p>
+    <p class="updated">Updated Dec 10, 2026</p>
     <div class="glance" id="glance"></div>
   </header>
 </div>
@@ -414,7 +415,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { region: "Porto and the north" },
     { img: "porto", name: "Porto", when: "Sun–Tue · 3 nights", text: "Portugal's second city tumbles down granite hills to the Douro River: narrow lanes, tiled churches, and the port-wine lodges just across the bridge in Gaia.", dec: "Christmas lights on Avenida dos Aliados. Often rainy, so pack an umbrella.", time: "3 nights", cost: "Walking is free. Port tasting from €22." },
     { img: "sao-bento", name: "Porto's tiles and towers", when: "Mon Dec 14", text: "São Bento station's hall is covered in about 20,000 blue-and-white tiles showing Portugal's history. Nearby are the ornate Livraria Lello bookshop and the Clérigos Tower.", dec: "All open on Monday Dec 14. Lello entry is by timed slot, so book the first one.", time: "Half a day", cost: "Station free. Lello €15.95 (credited to a book). Clérigos €10." },
-    { img: "douro", name: "Douro Valley", when: "Day trip · Tue Dec 15", text: "Terraced vineyards where port is made, a UNESCO World Heritage landscape, about 2 hours east of Porto.", dec: "The harvest is over, vines turn bare or golden, and the wine estates are quiet. River cruises mostly stop for winter, and track works make the scenic train part bus until March, so go on a tour.", time: "Day trip", cost: "Small-group tour about €100–130." },
+    { img: "douro", name: "Douro Valley", when: "Day trip · Tue Dec 15", text: "Terraced vineyards where port is made, a UNESCO World Heritage landscape, about 2 hours east of Porto.", dec: "The harvest is over, vines turn bare or golden, and the wine estates are quiet. Booked: a private tour with two wineries, lunch and a river cruise from Pinhão.", time: "Day trip", cost: "Tour booked. Lunch included." },
     { region: "On the way to Lisbon" },
     { img: "coimbra", name: "Coimbra", when: "Wed Dec 16", text: "Portugal's old university city, halfway between Porto and Lisbon. The highlight is the baroque Joanina Library, lined with gilded shelves.", dec: "Joanina tickets have a fixed entry time. Open daily 09:00–13:00 and 14:00–17:00 in winter; closed Dec 24, 25 and 31.", time: "3–4 hours", cost: "Joanina + University + Science Museum €16.50." },
     { img: "nazare", name: "Nazaré", when: "Wed Dec 16", text: "A fishing town on the Atlantic. From the cliff-top Sítio you look down on the beach, and the Forte de São Miguel Arcanjo lighthouse stands over Praia do Norte, home of the biggest waves ever surfed.", dec: "Winter is big-wave season, but the swell is never guaranteed.", time: "1.5–2 hours", cost: "Town and viewpoints free. Small fee for the fort (check)." },
@@ -460,7 +461,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     lello: "https://tickets.livrarialello.pt/en", clerigos: "https://www.torredosclerigos.pt/en/ticket-office/",
     bolsa: "https://booking.visitportoandnorth.travel/en/experiences/palacio-da-bolsa/guided-tour-of-the-palacio-da-bolsa/", majestic: "https://www.cafemajestic.com/en/Utilities/Homepage.aspx", se: "https://www.diocese-porto.pt/pt/catedral-do-porto/",
    
-    douroTour: "https://www.getyourguide.com/porto-l151/from-porto-douro-valley-wine-tasting-lunch-and-boat-cruise-t35582/",
+    livingHome: "https://www.livingtours.com/en", douroTour: "https://www.getyourguide.com/porto-l151/from-porto-douro-valley-wine-tasting-lunch-and-boat-cruise-t35582/",
     duques: "https://pacodosduques.gov.pt/planear-visita/bilhetica-horarios/?lang=en",
     uc: "https://visit.uc.pt/en/program-list",
     batalha: "https://www.museusemonumentos.pt/en/museus-e-monumentos/mosteiro-da-batalha", alcobaca: "https://www.museusemonumentos.pt/en/museus-e-monumentos/mosteiro-de-alcobaca",
@@ -523,7 +524,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "majestic", en: "English menu", img: "majestic", name: "Majestic Café", plan: "Porto · Monday (closed Sundays)", cost: "Pricier than most cafés", text: "A 1921 Belle Époque café with carved wood, mirrors and waiters in jackets. A coffee and pastry is an affordable way to see the room. Expect a short queue." },
     { id: "francesinha", img: "francesinha", name: "Francesinha", plan: "Porto · Monday dinner", cost: "About €12–15 (est.)", text: "Porto's signature sandwich: bread layered with ham, sausage and steak, covered in melted cheese and a hot tomato-and-beer sauce, usually with fries. One is a full meal. Café Santiago is the classic place to try it (closed Sundays)." },
     { id: "bolsa", en: "Guided tours run in English", img: "bolsa", name: "Palácio da Bolsa's Arab Room", plan: "Porto · Monday", cost: "€14 guided tour", text: "The 19th-century stock exchange can only be seen on a 30-minute guided tour. It ends in the Arab Room, a gilded Moorish-style hall still used for state dinners." },
-    { id: "pinhao", en: "No language needed", img: "pinhao", name: "Pinhão station", plan: "Douro · if your tour stops in Pinhão", cost: "Free", text: "The small station where the Douro train stops is decorated with tile panels of the river, the terraced vineyards and the grape harvest. It sits by the water, a short walk from the wine estates." },
+    { id: "pinhao", en: "No language needed", img: "pinhao", name: "Pinhão station", plan: "Douro · Tue Dec 15, at the Pinhão cruise", cost: "Free", text: "The small station where the Douro train stops is decorated with tile panels of the river, the terraced vineyards and the grape harvest. It sits by the water, a short walk from the wine estates." },
     { id: "sao-francisco", img: "", name: "Igreja de São Francisco", plan: "Porto · Monday, next to the Bolsa", cost: "About €8 (est.), pay at the door", text: "A Gothic church in Ribeira whose interior is almost entirely covered in gilded Baroque woodcarving. The ticket includes a small museum and the catacombs beneath it. Open daily 9:00–19:00 in winter." },
     { id: "cable-car", img: "", name: "Gaia cable car", plan: "Porto · Sunday, the ride up to Jardim do Morro", cost: "€7 one way, €10 return", text: "A short cable car over the Gaia riverfront and the roofs of the port lodges, ending near the top of the Dom Luís I bridge and Jardim do Morro. Daily 10:00–18:00 until Dec 31." },
     { id: "santo-ildefonso", img: "", name: "Igreja de Santo Ildefonso", plan: "Porto · Monday", cost: "Free from outside", text: "A twin-towered church on Praça da Batalha whose facade is covered in blue-and-white tiles. A two-minute walk from Capela das Almas." },
@@ -602,18 +603,16 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     O("Instead of the francesinha: Cálem's evening Tour, Taste & Fado, back across the river", "~€45 (est.)", L.calem)
   ], warn: "Hilly: Lello and Clérigos are up top, the Bolsa is by the river and Bolhão is back up. With 10 people, do the Core sights first and add the rest as time allows." };
   const D15 = { d: "Tue Dec 15", p: "Douro Valley", items: [
-    at("8:30", I("Pickup: ask the tour to collect you at Praça do Marquês de Pombal. If that's outside their zone, the metro gets you to Trindade or Aliados in 5 minutes.")),
-    C("Small-group Douro tour, about 9 hours: two wine estates with tastings, plus lunch. River cruises mostly stop in winter, so the boat part may be dropped", "~€100–130", L.douroTour),
-    at("13:00", M("Lunch, included in all of these tours.")),
-    O("If the tour stops in Pinhão, look for the tiled station", "", "", "pinhao"),
-    at("18:30", R("Evening off: a light dinner near the flat and an early night."))
-  ], alts: [
-    I("Efuntours small-group tour, all year: two wineries, lunch and a 50-minute cruise if it runs in December; departs 8:30 with hotel pickup", "from €129", L.efun),
-    I("Living Tours small-group tour: daily at 8:30, about 10 hours, two estates, lunch and a cruise (ask whether it runs in December). Winter price until Dec 31 (normally €135); maximum 8 per minivan", "€99", L.living),
-    I("Wonders Tours 'Douro Premium': two family wineries, about 10 tastings, a fire-cooked lunch and a private boat. Up to 8 guests; December dates not listed yet", "from ~$152", L.wonders),
-    O("Swap: Aveiro, about an hour south by train: canals with painted moliceiro boats (45-minute rides run daily in winter) and the striped fishermen's houses at Costa Nova by the beach", "boat ~€10–15 (est.)"),
-    O("Budget swap: Braga's zig-zag Bom Jesus stairway and Guimarães, 'birthplace of Portugal', by train (€3.60 each way, 1 hour 10 minutes), the Bom Jesus funicular (€4 return) and the Palace of the Dukes (€10). Saves about $90 each", "", L.duques)
-  ], warn: "The Douro train isn't practical this winter: buses replace trains between Marco de Canaveses and Régua until Mar 24, making it about 4 hours each way, so go on a tour (the Roteiro do Douro train tour runs April to October only). Morning fog often fills the valley in December and usually lifts by midday." };
+    at("8:50", I("Be ready outside the Porto flat, 10 minutes before pickup.")),
+    at("9:00", C("Private Douro wine tour, in English", "", L.livingHome)),
+    C("Guided visit to a well-known winery, with 3 wine tastings."),
+    M("3-course lunch at a traditional restaurant, with Douro wine pairings. Included."),
+    C("Douro River cruise from Pinhão, 50 minutes."),
+    O("Pinhão's tiled station, a short walk from the river", "", "", "pinhao"),
+    C("Guided visit to a family-owned wine estate."),
+    I("Drop-off back at the flat."),
+    R("Evening off: a light dinner near the flat and an early night.")
+  ], warn: "Morning fog often fills the valley in December and usually lifts by midday. The wineries and the order of stops can change on the day." };
 
   // Lisbon pieces shared by both plans (times are set per day)
   const CARMO = C("Carmo Convent ruins, the roofless church left by the 1755 earthquake (Mon–Sat 10:00–18:00)", "~€7 (est.)", "", "carmo-convent");
@@ -723,7 +722,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     [D12, "Overnight flight from Atlanta", ""],
     [D13, "Rua das Flores, Ribeira, Cálem cellar, sunset in Gaia", "Land 9:30, Porto airport"],
     [D14, "Lello, Clérigos, São Bento, the Bolsa, Bolhão, francesinha", "Leave the flat 8:40 · Marquês metro"],
-    [D15, "Douro wine tour, quiet evening", "Tour pickup 8:30 · Praça do Marquês"],
+    [D15, "Douro wine tour, lunch, Pinhão cruise, quiet evening", "Pickup 9:00 at the flat"],
     [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
     [THU_CITY, "Chiado, Rossio, the castle, sunset, fado dinner", "Leave 9:30 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
@@ -746,19 +745,20 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "lello", when: "By Dec 1", sub: "first slot of the day", what: "Livraria Lello, Mon Dec 14", links: [["Lello tickets", L.lello]], note: "€15.95, credited toward a book. Entry is valid for 60 minutes from your slot." },
     { id: "bolsa", when: "By Dec 1", sub: "no same-day online sales", what: "Palácio da Bolsa English tour, Mon Dec 14", links: [["Book a tour", L.bolsa]], note: "Tours run in English, Portuguese, Spanish or French; booking online secures an English slot. Non-refundable." },
     { id: "calem", when: "By Dec 1", sub: "", what: "Cálem port cellar Tour & Taste, Sun Dec 13 (about 14:30)", links: [["Cálem", L.calem]], note: "Book an English slot. For a fado night in Porto, the evening Tour, Taste & Fado on Mon Dec 14 is an option (pick it or the Taste Porto food tour)." },
-    { id: "douro", when: "By Dec 1", sub: "pick one tour", what: "Douro Valley tour, Tue Dec 15", links: [["GetYourGuide tour", L.douroTour], ["Efuntours", L.efun], ["Living Tours", L.living], ["Wonders Tours", L.wonders]], note: "Check Dec 15 is on the calendar and whether any boat part runs in winter. Small groups cap at 7–8, so book a private tour or two departures for 10. Living Tours has a €99 winter price until Dec 31; Wonders hasn't listed December dates yet. Ask for pickup at Praça do Marquês de Pombal." },
     { id: "clube", when: "By Dec 1", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Thu Dec 17", links: [["Book online", "https://www.clubedefado.pt/en/booking/"]], note: "€78 per person; online booking covers up to 10. This is the realistic fado night for the whole group: Tasca do Chico is tiny, takes no reservations and can't hold 10 together." },
     { id: "clerigos", when: "By Dec 1", sub: "day or night ticket", what: "Clérigos Tower, Mon Dec 14 (day or Christmas night ticket)", links: [["Tickets", L.clerigos]], note: "€10 by day; €5 night tickets for 19:00–23:00 in the Christmas season." },
     { id: "luggage", when: "By Dec 6", sub: "10 suitcases", what: "Luggage storage by Trindade metro, Sun Dec 13 (about 11:30 to 18:00)", links: [["LuggageHero", L.luggagehero], ["Radical Storage", L.radical]], note: "Only needed if the Porto host can't take the bags early. Book for 10 bags so the shop has room; about €5 a bag for the day." },
     { id: "meals", when: "By Dec 6", sub: "tables for 10", what: "Restaurant bookings: Sunday lunch in Ribeira and Sunday dinner near the Porto flat (Dec 13), lunch in Coimbra (Dec 16), and Saturday dinner (Dec 19)", links: [["Your stays", "#stay"]], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you. Café Santiago (Monday) takes no bookings, so queue early." },
     { id: "pontofinal1", when: "By Dec 9", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Fri Dec 18, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call +351 21 276 0743, or ask your Airbnb host to call. Closed Tuesdays; it may close for winter from Dec 20." },
+    { id: "douroconfirm", when: "By Dec 11", sub: "72 hours before", what: "Reconfirm the Douro tour pickup: 9:00 at the Porto flat, Tue Dec 15", links: [["Email Living Tours", "mailto:web@livingtours.com"]], note: "Or call +351 227 662 833. Free cancellation ends 9:00 on Dec 12." },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
     { id: "tasteporto", when: "Optional", sub: "book by 20:00 the day before", what: "Taste Porto food tour, Mon Dec 14", links: [["Taste Porto", L.tasteporto]], note: "Downtown & Bolhão €95, or Vintage & Port €89. Private tours for larger groups on request." },
     { id: "tastelisboa", when: "Optional", sub: "private groups on request", what: "Taste of Lisboa food walk, Thu Dec 17 morning", links: [["Taste of Lisboa", L.tastelisboa], ["Private group request", L.tastelisboaPrivate]], note: "Lisbon Roots or Lisbon Market walks from €99. Replaces the Thursday morning." },
     { id: "sintrapalace", when: "Optional", sub: "date booking required", what: "National Palace of Sintra, Sat Dec 19 (instead of the Moorish Castle)", links: [["Parques de Sintra", L.pena]], note: "€13, with a mandatory date booking." },
     { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Sat Dec 19 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€13 palace and gardens. On the Sintra train line at Queluz-Belas." },
     { id: "hotels", booked: true, when: "Done", sub: "both flats", what: "Airbnbs: Porto Dec 13–16, Lisbon Dec 16–20", links: [["Your stays", "#stay"]], note: "Ask the Porto host about early bag drop: you land at 9:30 and check-in is from 16:00. Lisbon check-in is from 15:00." },
-    { id: "driver", booked: true, when: "Done", sub: "Daytrip", what: "Driver Porto → Lisbon with stops in Coimbra, Nazaré and Óbidos, Wed Dec 16", links: [], note: "" }
+    { id: "driver", booked: true, when: "Done", sub: "Daytrip", what: "Driver Porto → Lisbon with stops in Coimbra, Nazaré and Óbidos, Wed Dec 16", links: [], note: "" },
+    { id: "douro", booked: true, when: "Done", sub: "Living Tours", what: "Private Douro wine tour, Tue Dec 15, pickup 9:00", links: [], note: "Includes a free Porto walking tour on any day: 9:30 or 16:30 from Rua Mouzinho da Silveira 352, near São Bento." }
   ];
   const BK_KEY = "portugal-trip-booked";
   function loadBooked() { try { return JSON.parse(localStorage.getItem(BK_KEY) || "{}") || {}; } catch (e) { return {}; } }
@@ -802,7 +802,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const fmtD = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
   // tickets and tours for the Core items in the day plan (euros, per person)
   const TICKETS = [["Cálem cellar Tour & Taste", 28], ["Gaia cable car, one way", 7], ["Livraria Lello", 15.95], ["Clérigos Tower", 10], ["Palácio da Bolsa tour", 14],
-      ["Douro tour (mid-range of the options)", 115], ["Carmo Convent", 7], ["São Jorge Castle", 17], ["Clube de Fado show (€78, less about €25 of dinner already in the food budget)", 53],
+      ["Douro tour (estimate)", 115], ["Carmo Convent", 7], ["São Jorge Castle", 17], ["Clube de Fado show (€78, less about €25 of dinner already in the food budget)", 53],
       ["Jerónimos Monastery", 18], ["Belém Tower", 15], ["Pena Palace", 20], ["Quinta da Regaleira", 20], ["Gulbenkian Modern Collection", 16], ["Joanina Library, Coimbra", 16.50], ["Óbidos Vila Natal", 12]];
   function cost() {
     const see = TICKETS.reduce((a, [, e]) => a + e, 0) * FX;
@@ -963,7 +963,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   function renderGlance() {
     document.getElementById("glance").innerHTML = `
       <div class="g"><span>Arrive</span><b>Sun Dec 13, 9:30</b><small>Porto airport · leave Atlanta Sat Dec 12</small></div>
-      ${STAYS.map((x, i) => `<div class="g"><span>${esc(x.city)} flat · ${esc(x.short)}</span><b>${esc(x.addr)}</b><small>In ${x.tin} · out ${x.tout} · ${esc(x.metro)} · <a href="${x.map}" target="_blank" rel="noopener">Map</a></small></div>` + (i === 0 ? `<div class="g"><span>Dec 16, Porto → Lisbon</span><b>Driver, pickup 9:00</b><small>At the Porto flat · stops in Coimbra, Nazaré and Óbidos</small></div>` : "")).join("")}
+      ${STAYS.map((x, i) => `<div class="g"><span>${esc(x.city)} flat · ${esc(x.short)}</span><b>${esc(x.addr)}</b><small>In ${x.tin} · out ${x.tout} · ${esc(x.metro)} · <a href="${x.map}" target="_blank" rel="noopener">Map</a></small></div>` + (i === 0 ? `<div class="g"><span>Dec 15, Douro</span><b>Wine tour, pickup 9:00</b><small>At the Porto flat · back in the evening</small></div><div class="g"><span>Dec 16, Porto → Lisbon</span><b>Driver, pickup 9:00</b><small>At the Porto flat · stops in Coimbra, Nazaré and Óbidos</small></div>` : "")).join("")}
       <div class="g"><span>Fly home</span><b>Sun Dec 20, 12:20</b><small>Lisbon airport · leave the flat 8:45</small></div>
 `;
   }
