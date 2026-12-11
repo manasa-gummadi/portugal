@@ -750,7 +750,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "luggage", when: "By Dec 6", sub: "10 suitcases", what: "Luggage storage by Trindade metro, Sun Dec 13 (about 11:30 to 18:00)", links: [["LuggageHero", L.luggagehero], ["Radical Storage", L.radical]], note: "Only needed if the Porto host can't take the bags early. Book for 10 bags so the shop has room; about €5 a bag for the day." },
     { id: "meals", when: "By Dec 6", sub: "tables for 10", what: "Restaurant bookings: Sunday lunch in Ribeira and Sunday dinner near the Porto flat (Dec 13), lunch in Coimbra (Dec 16), and Saturday dinner (Dec 19)", links: [["Your stays", "#stay"]], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you. Café Santiago (Monday) takes no bookings, so queue early." },
     { id: "pontofinal1", when: "By Dec 9", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Fri Dec 18, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call +351 21 276 0743, or ask your Airbnb host to call. Closed Tuesdays; it may close for winter from Dec 20." },
-    { id: "douroconfirm", when: "By Dec 11", sub: "72 hours before", what: "Reconfirm the Douro tour pickup: 9:00 at the Porto flat, Tue Dec 15", links: [["Email Living Tours", "mailto:web@livingtours.com"]], note: "Or call +351 227 662 833. Free cancellation ends 9:00 on Dec 12." },
+    { id: "douroconfirm", when: "By Dec 11", sub: "72 hours before", what: "Reconfirm the Douro tour pickup with Living Tours", links: [], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
     { id: "tasteporto", when: "Optional", sub: "book by 20:00 the day before", what: "Taste Porto food tour, Mon Dec 14", links: [["Taste Porto", L.tasteporto]], note: "Downtown & Bolhão €95, or Vintage & Port €89. Private tours for larger groups on request." },
     { id: "tastelisboa", when: "Optional", sub: "private groups on request", what: "Taste of Lisboa food walk, Thu Dec 17 morning", links: [["Taste of Lisboa", L.tastelisboa], ["Private group request", L.tastelisboaPrivate]], note: "Lisbon Roots or Lisbon Market walks from €99. Replaces the Thursday morning." },
@@ -758,7 +758,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Sat Dec 19 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€13 palace and gardens. On the Sintra train line at Queluz-Belas." },
     { id: "hotels", booked: true, when: "Done", sub: "both flats", what: "Airbnbs: Porto Dec 13–16, Lisbon Dec 16–20", links: [["Your stays", "#stay"]], note: "Ask the Porto host about early bag drop: you land at 9:30 and check-in is from 16:00. Lisbon check-in is from 15:00." },
     { id: "driver", booked: true, when: "Done", sub: "Daytrip", what: "Driver Porto → Lisbon with stops in Coimbra, Nazaré and Óbidos, Wed Dec 16", links: [], note: "" },
-    { id: "douro", booked: true, when: "Done", sub: "Living Tours", what: "Private Douro wine tour, Tue Dec 15, pickup 9:00", links: [], note: "Includes a free Porto walking tour on any day: 9:30 or 16:30 from Rua Mouzinho da Silveira 352, near São Bento." }
+    { id: "douro", booked: true, when: "Done", sub: "Living Tours", what: "Private Douro wine tour, Tue Dec 15, pickup 9:00", links: [], note: "" }
   ];
   const BK_KEY = "portugal-trip-booked";
   function loadBooked() { try { return JSON.parse(localStorage.getItem(BK_KEY) || "{}") || {}; } catch (e) { return {}; } }
@@ -802,7 +802,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const fmtD = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
   // tickets and tours for the Core items in the day plan (euros, per person)
   const TICKETS = [["Cálem cellar Tour & Taste", 28], ["Gaia cable car, one way", 7], ["Livraria Lello", 15.95], ["Clérigos Tower", 10], ["Palácio da Bolsa tour", 14],
-      ["Douro tour (estimate)", 115], ["Carmo Convent", 7], ["São Jorge Castle", 17], ["Clube de Fado show (€78, less about €25 of dinner already in the food budget)", 53],
+      ["Douro tour", 115], ["Carmo Convent", 7], ["São Jorge Castle", 17], ["Clube de Fado show (€78, less about €25 of dinner already in the food budget)", 53],
       ["Jerónimos Monastery", 18], ["Belém Tower", 15], ["Pena Palace", 20], ["Quinta da Regaleira", 20], ["Gulbenkian Modern Collection", 16], ["Joanina Library, Coimbra", 16.50], ["Óbidos Vila Natal", 12]];
   function cost() {
     const see = TICKETS.reduce((a, [, e]) => a + e, 0) * FX;
