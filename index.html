@@ -53,7 +53,6 @@ p { margin: 0; }
 a { color: var(--cobalt); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
-.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cobalt); }
 .muted { color: var(--muted); }
 .note { font-size: 0.9rem; color: var(--muted); max-width: 75ch; }
 
@@ -79,8 +78,6 @@ header .lede { max-width: 64ch; color: var(--muted); font-size: 1.08rem; }
 }
 
 section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 120px; }
-.section-head { display: grid; gap: 6px; }
-.section-head p { max-width: 68ch; color: var(--muted); }
 .region { font-family: var(--display); font-size: 1.35rem; padding-top: 10px; }
 
 /* destinations */
@@ -282,35 +279,24 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
 
   <div class="controls sticky bar" id="controls">
     <nav class="jump" aria-label="Sections">
-      <a href="#days">Days</a><a href="#book">Booking</a><a href="#know">Know before you go</a><a href="#plan">Prices</a><a href="#places">Places</a><a href="#gems">Gems</a>
+      <a href="#days">Days</a><a href="#book">Booking</a><a href="#know">Know before you go</a><a href="#places">Places</a><a href="#gems">Gems</a>
     </nav>
   </div>
 
   <section id="days">
-    <div class="section-head">
-      <div class="eyebrow">Day by day</div>
-      <h2 id="daysTitle">What you'll do</h2>
-      <p>Tap a day to open it. Book ahead marks tickets to buy before the day.</p>
-    </div>
+    <h2>Day by day</h2>
     <div class="daynav"><span id="dayChips" style="display:contents"></span><button type="button" id="dayToggle">Open all</button></div>
     <div class="days" id="dayList"></div>
   </section>
 
   <section id="book">
-    <div class="section-head">
-      <div class="eyebrow">What to book, and when</div>
-      <h2>Booking list</h2>
-      <p>One person books for all 10 so the times match, unless it says "Each person".</p>
-    </div>
+    <h2>Booking list</h2>
     <div class="book" id="bookList"></div>
     <p class="note" id="bookCount"></p>
   </section>
 
   <section id="know">
-    <div class="section-head">
-      <div class="eyebrow">Know before you go</div>
-      <h2>Weather and getting around</h2>
-    </div>
+    <h2>Know before you go</h2>
     <div class="weather">
       <div class="wx"><span>Sun 13 · Porto</span><b class="num">59° / 42°</b><span>Sunny</span></div>
       <div class="wx"><span>Mon 14 · Porto</span><b class="num">60° / 45°</b><span>Sunny</span></div>
@@ -342,36 +328,14 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
     </div>
   </section>
 
-  <section id="plan">
-    <div class="section-head">
-      <div class="eyebrow">Costs</div>
-      <h2>Prices</h2>
-      <p class="sumline" id="sumLine"></p>
-    </div>
-    <details>
-      <summary>Full breakdown</summary>
-      <div class="summary" style="margin-top:14px">
-        <div class="panel" id="sumMain"></div>
-        <div class="panel" id="sumAll"></div>
-      </div>
-    </details>
-  </section>
 
   <section id="places">
-    <div class="section-head">
-      <div class="eyebrow">Where you're going</div>
-      <h2>The places</h2>
-      <p>Tags show when each place is on the plan.</p>
-    </div>
+    <h2>Places</h2>
     <div id="destList"></div>
   </section>
 
   <section id="gems">
-    <div class="section-head">
-      <div class="eyebrow">Smaller stops worth knowing</div>
-      <h2>Hidden gems and local favorites</h2>
-      <p>Smaller places and foods from the day plan. Tap "About" in a day to read them there.</p>
-    </div>
+    <h2>Hidden gems</h2>
     <div id="gemList"></div>
   </section>
 
@@ -390,7 +354,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 </script>
 <script>
 (function () {
-  const FX = 1.16, FOOD = 365;
 
   const PHOTOS = {
     "porto": ["Dale Cruse", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Ponte_de_Dom_Lu%C3%ADs_I_and_Ribeira,_Porto_(54795128175).jpg"],
@@ -425,8 +388,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     lisbon: { name: "Lisbon",  q: "Lisbon" }
   };
 
-  // booked Airbnbs (cost is the group's booked total per person)
-  const STAY_USD = 350;
   const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   const STAYS = [
     { city: "Porto", nights: 3, dates: "Sun Dec 13 – Wed Dec 16", addr: "Praça do Marquês de Pombal 66, 4th floor", map: gmap("Praça do Marquês de Pombal 66, Porto, Portugal"),
@@ -445,9 +406,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
       ] }
   ];
 
-  // per person, USD
-  const TRIP = { flight: 858.79, driver: 129.72, local: 57, tax: 29,
-    stays: [["porto", "2026-12-13", "2026-12-16"], ["lisbon", "2026-12-16", "2026-12-20"]] };
 
   // ---------- day plans ----------
   const L = {
@@ -785,21 +743,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   });
 
   // ---------- helpers ----------
-  const usd = n => "$" + Math.round(n).toLocaleString("en-US");
-  const r10 = n => Math.round(n / 10) * 10;
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const nights = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-  const fmtD = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  // tickets and tours for the Core items in the day plan (euros, per person)
-  const TICKETS = [["Cálem cellar Tour & Taste", 22], ["Gaia cable car, one way", 7], ["Livraria Lello", 15.95], ["Clérigos Tower", 10], ["Palácio da Bolsa tour", 14],
-      ["Douro tour", 115], ["Carmo Convent", 7], ["São Jorge Castle", 17], ["Clube de Fado show (€78, less about €25 of dinner already in the food budget)", 53],
-      ["Jerónimos Monastery", 18], ["Belém Tower", 15], ["Pena Palace", 20], ["Quinta da Regaleira", 20], ["Gulbenkian Modern Collection", 12], ["Joanina Library, Coimbra", 16.50], ["Óbidos Vila Natal", 12]];
-  function cost() {
-    const see = TICKETS.reduce((a, [, e]) => a + e, 0) * FX;
-    const paid = TRIP.flight + STAY_USD + TRIP.driver;
-    const spend = see + FOOD + TRIP.local + TRIP.tax;
-    return { paid, see, spend, total: paid + spend };
-  }
 
   // ---------- render ----------
   const credit = k => (typeof PHOTOS !== "undefined" && PHOTOS[k]) || (typeof CREDIT2 !== "undefined" && CREDIT2[k]);
@@ -848,36 +792,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     });
     if (open) html += "</div>";
     document.getElementById("destList").innerHTML = html;
-  }
-
-  function renderSummary() {
-    const c = cost();
-    const stops = TRIP.stays.map(([city, a, b]) => `<span class="stop">${CITY[city].name} · ${nights(a, b)} nt</span>`).join("");
-    document.getElementById("sumLine").innerHTML = `About <b>${usd(r10(c.total))}</b> per person. ${usd(c.paid)} is already paid (flights, Airbnbs and the driver); about ${usd(r10(c.spend))} more to spend there.`;
-    document.getElementById("sumMain").innerHTML = `
-      <div class="route-line">${stops}</div>
-      <div class="big">~${usd(r10(c.total))} <small>per person, total</small></div>
-      <div class="lines">
-        <div class="hd"><span>Already paid</span><span>${usd(c.paid)}</span></div>
-        <div><span>Flights</span><span>$${TRIP.flight.toFixed(2)}</span></div>
-        <div><span>Both Airbnbs</span><span>${usd(STAY_USD)}</span></div>
-        <div><span>Driver to Lisbon</span><span>$${TRIP.driver.toFixed(2)}</span></div>
-      </div>
-      <div class="lines">
-        <div class="hd"><span>Still to spend (estimate)</span><span>~${usd(r10(c.spend))}</span></div>
-        <div><span>Tickets and tours for the Core sights</span><span>${usd(c.see)}</span></div>
-        <div><span>Food, about €45 a day</span><span>${usd(FOOD)}</span></div>
-        <div><span>Metro, trams, Ubers</span><span>${usd(TRIP.local)}</span></div>
-        <div><span>Tourist tax (skip if Airbnb already charged it)</span><span>${usd(TRIP.tax)}</span></div>
-      </div>
-      <div class="lines">
-        <div class="tot"><span>Total per person</span><span>~${usd(r10(c.total))}</span></div>
-        <div class="sub"><span>For all 10</span><span>~${usd(Math.round(c.total * 10 / 100) * 100)}</span></div>
-      </div>`;
-    document.getElementById("sumAll").innerHTML = `
-      <div class="eyebrow">Tickets in the estimate</div>
-      <ul class="plain">${TICKETS.map(([t, e]) => `<li>${esc(t)}: €${e % 1 ? e.toFixed(2) : e}</li>`).join("")}</ul>
-      <p class="note">Not included: optional extras such as the Moorish Castle, São Francisco church, the cathedrals, MAAT, the food tours and Cristo Rei. Euros are converted at $1.16.</p>`;
   }
 
   const TAG = { core: "Core", opt: "Optional", food: "Meal", rest: "Break" };
@@ -948,7 +862,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     }).join("");
   }
 
-  function renderPlan() { renderSummary(); renderBook(); renderDays(); }
+  function renderPlan() { renderBook(); renderDays(); }
 
   renderDests(); renderGems(); renderPlan(); renderCredits();
   if (typeof location !== "undefined" && /^#d-/.test(location.hash)) openDay(location.hash.slice(3), true);
