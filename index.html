@@ -244,6 +244,8 @@ section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 12
 .tag-opt { background: var(--line); color: var(--muted); }
 .tag-food { background: var(--ok-soft); color: var(--ok); }
 .tag-rest { background: var(--sun-soft); color: var(--ink); }
+.tag-tix { background: var(--warn-soft); color: var(--warn); text-decoration: none; }
+.tag-tix.done { background: var(--ok-soft); color: var(--ok); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .day li .cost { font-size: 0.84rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--sun-soft); padding: 1px 8px; border-radius: 999px; }
 .day .gem { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
@@ -288,7 +290,7 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
     <div class="section-head">
       <div class="eyebrow">Day by day</div>
       <h2 id="daysTitle">What you'll do</h2>
-      <p>Tap a day to open it.</p>
+      <p>Tap a day to open it. Book ahead marks tickets to buy before the day.</p>
     </div>
     <div class="daynav"><span id="dayChips" style="display:contents"></span><button type="button" id="dayToggle">Open all</button></div>
     <div class="days" id="dayList"></div>
@@ -552,6 +554,8 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const C = K("core"), O = K("opt"), M = K("food"), R = K("rest");
   // at("13:00", item) puts a time in the left-hand column
   const at = (tm, x) => Object.assign({}, x, { tm });
+  // tix("id", item) marks a ticket to buy ahead; id matches a BOOK item
+  const tix = (b, x) => Object.assign({}, x, { b });
 
   const D12 = { d: "Sat Dec 12", p: "Atlanta → Porto", travel: true, items: [I("Overnight flight from Atlanta, landing in Porto at 9:30 on Sunday.")] };
   const D13 = { d: "Sun Dec 13", p: "Porto, an easy first day", items: [
@@ -561,7 +565,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("12:30", I("Yellow line from Marquês to São Bento, 4 stops, then walk down Rua das Flores to the river: a pedestrian street of tiled houses, cafés and old shops. The free Vitória viewpoint is a few minutes' detour just above it", "", "", "rua-flores")),
     at("13:15", M("Lunch by the river in Ribeira. Book a table for 10; Sunday lunch is busy.")),
     at("14:15", C("Walk the Ribeira riverfront and cross the lower deck of the Dom Luís I bridge to Gaia.")),
-    at("14:45", C("Cálem port cellar Tour & Taste, about an hour", "from €22", L.calem)),
+    at("14:45", tix("calem", C("Cálem port cellar Tour & Taste, about an hour", "from €22", L.calem))),
     at("15:50", R("Coffee on the Gaia riverfront.")),
     at("16:30", I("Gaia cable car up to Jardim do Morro (runs until 18:00). In strong wind it stops; then it's a steep 15-minute walk or a taxi", "€7", L.cablecar, "cable-car")),
     at("17:05", C("Sunset at Jardim do Morro, looking back over Ribeira", "", "", "jardim-morro")),
@@ -573,12 +577,12 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ] };
   const D14 = { d: "Mon Dec 14", p: "Porto", items: [
     at("8:40", I("Metro from Marquês to Aliados, 3 stops (about 5 minutes), or a 20-minute walk downhill.")),
-    at("9:00", C("Livraria Lello bookshop, first timed slot of the day", "€15.95", L.lello)),
+    at("9:00", tix("lello", C("Livraria Lello bookshop, first timed slot of the day", "€15.95", L.lello))),
     at("9:45", O("Carmo and Carmelitas churches, right next to Lello: the tiled side wall and the hidden house between them", "", "", "carmo")),
-    at("10:15", C("Clérigos Tower and museum, for a view over the rooftops", "€10", L.clerigos)),
+    at("10:15", tix("clerigos", C("Clérigos Tower and museum, for a view over the rooftops", "€10", L.clerigos))),
     at("11:00", C("São Bento station's tiled hall.")),
     at("11:15", O("Porto Cathedral, a 5-minute walk up from São Bento. The church is free; the cloister costs a few euros", "€3–4", L.se)),
-    at("12:00", C("Palácio da Bolsa guided tour, about 30 minutes, down by the river", "~€12–14 (est.)", L.bolsa, "bolsa")),
+    at("12:00", tix("bolsa", C("Palácio da Bolsa guided tour, about 30 minutes, down by the river", "~€12–14 (est.)", L.bolsa, "bolsa"))),
     at("12:40", O("Igreja de São Francisco, next door to the Bolsa: gilded Baroque interior and catacombs (pay at the door)", "~€8 (est.)", L.saofrancisco, "sao-francisco")),
     at("13:10", I("Up to Bolhão market, about 20 minutes uphill, or three taxis.")),
     at("13:30", M("Lunch at Bolhão market's petiscos counters", "", L.bolhaoSite, "bolhao")),
@@ -590,7 +594,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("19:30", M("A francesinha at Café Santiago, near Batalha. No reservations and a long queue, so send two people ahead, or book a francesinha place that takes groups", "", "", "francesinha")),
     I("Home: 15–20 minutes' walk uphill from Aliados, or the yellow line to Marquês.")
   ], alts: [
-    O("Instead of lunch and the afternoon: Taste Porto food tour, Downtown & Bolhão or Vintage & Port, about 3.5 hours. Pick this or the fado, not both", "€89–95", L.tasteporto),
+    tix("tasteporto", O("Instead of lunch and the afternoon: Taste Porto food tour, Downtown & Bolhão or Vintage & Port, about 3.5 hours. Pick this or the fado, not both", "€89–95", L.tasteporto)),
     O("Instead of the francesinha: Cálem's evening Tour, Taste & Fado, back across the river", "~€45 (est.)", L.calem)
   ], warn: "Hilly: Lello and Clérigos are up top, the Bolsa is by the river and Bolhão is back up. With 10 people, do the Core sights first and add the rest as time allows." };
   const D15 = { d: "Tue Dec 15", p: "Douro Valley", items: [
@@ -617,13 +621,13 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const CASTLE = C("São Jorge Castle and its views (last entry 17:30)", "€17", L.castle);
   const GRACA = C("Sunset from the Graça and Senhora do Monte viewpoints, about 15 minutes' walk from the castle", "", "", "graca");
   const TRAM28 = O("Tram 28 from Graça down through Alfama", "€3.30", L.carris, "tram28");
-  const FADO = M("Dinner and fado at Clube de Fado, booked for all 10. Tasca do Chico is free but tiny and takes no reservations, so it only works in groups of 2–4", "€78 / free", L.clube, "fado");
+  const FADO = tix("clube", M("Dinner and fado at Clube de Fado, booked for all 10. Tasca do Chico is free but tiny and takes no reservations, so it only works in groups of 2–4", "€78 / free", L.clube, "fado"));
   const HOME_ALFAMA = I("Home: a taxi from Alfama is about 10 minutes and under €10 a car, or the metro until about 1:00.");
   const BELEM_AM = [
     at("8:45", I("Green line from Alameda to Cais do Sodré (about 15 minutes), then the train to Belém (about 7 minutes) or tram 15.")),
-    at("9:30", C("Jerónimos Monastery cloister at opening", "€18", L.jeronimos)),
+    at("9:30", tix("jeronimos", C("Jerónimos Monastery cloister at opening", "€18", L.jeronimos))),
     at("10:45", R("Coffee and the original custard tarts at Pastéis de Belém, next door. Sit in the tiled rooms inside", "~€1.40", L.pasteis, "pasteis")),
-    at("11:15", C("Belém Tower, reopened in 2026", "€15", L.tower)),
+    at("11:15", tix("tower", C("Belém Tower, reopened in 2026", "€15", L.tower))),
     at("12:00", O("Monument to the Discoveries and its rooftop view", "€10", L.padrao))
   ];
   const PF_WALK = I("Walk along the waterfront to Ponto Final, about 15 minutes: unlit and slippery in rain, so use phone torches.");
@@ -635,11 +639,11 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("8:15", M("Breakfast near the flat, then check out.")),
     at("9:00", I("Driver pickup at the Porto flat.")),
     at("10:25", I("Coimbra, until 12:55.")),
-    at("10:30", C("University of Coimbra: the courtyard and views, then the Joanina Library at 11:00 (timed tickets)", "€16.50", L.uc)),
+    at("10:30", tix("joanina", C("University of Coimbra: the courtyard and views, then the Joanina Library at 11:00 (timed tickets)", "€16.50", L.uc))),
     at("12:00", M("Lunch in Coimbra. Book a table for 10.")),
     at("14:15", C("Nazaré, 1 hour: the Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
     at("15:50", I("Óbidos, until 17:15.")),
-    at("16:00", C("Óbidos Vila Natal Christmas village, 16:00 session", "€12", L.natal)),
+    at("16:00", tix("natal", C("Óbidos Vila Natal Christmas village, 16:00 session", "€12", L.natal))),
     at("17:00", C("Ginjinha in a chocolate cup on Rua Direita, on the way out", "", "", "ginjinha")),
     at("18:15", I("Dropped at the Lisbon flat.")),
     at("20:00", M("Dinner near the flat.")),
@@ -666,7 +670,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("20:00", FADO),
     HOME_ALFAMA
   ], alts: [
-    O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa),
+    tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
     O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00), in place of the cathedral", "€10", L.pantheon, "pantheon"),
     I("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner.")
   ] };
@@ -689,11 +693,11 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const SAT = { d: "Sat Dec 19", p: "Sintra", items: [
     at("8:15", I("Green line from Alameda to Rossio (about 10 minutes), then the train to Sintra, about 40 minutes. A 24-hour Carris/Metro/CP ticket covers both", "€11.40 / day", L.cpLis)),
     at("9:15", I("Up to Pena: three taxis or Ubers, about 10 minutes. The 434 bus queue can take 30+ minutes on a Saturday.")),
-    at("10:00", C("Pena Palace 'Essential' visit at a fixed entry time; allow about 3 hours with the walk up through the park", "€20", L.pena)),
+    at("10:00", tix("pena", C("Pena Palace 'Essential' visit at a fixed entry time; allow about 3 hours with the walk up through the park", "€20", L.pena))),
     at("12:30", O("Moorish Castle walls (same ticket site). Adds about an hour, so book Regaleira for about 15:30 instead", "€15", L.pena)),
     at("13:30", M("Lunch in Sintra's old town.")),
     at("14:15", R("Travesseiros and queijadas at Piriquita on Rua das Padarias", "", L.piriquita, "piriquita")),
-    at("14:30", C("Quinta da Regaleira and its initiation well, a 10-minute walk from the old town. English audio guide €5 at the ticket office", "€20", L.regaleira, "regaleira-well")),
+    at("14:30", tix("regaleira", C("Quinta da Regaleira and its initiation well, a 10-minute walk from the old town. English audio guide €5 at the ticket office", "€20", L.regaleira, "regaleira-well"))),
     at("16:30", I("Train back from Sintra to Rossio, about 40 minutes, then the green line to Alameda.")),
     at("17:30", R("Rest at the flat.")),
     at("18:45", C("Gulbenkian Modern Collection (CAM), open until 21:00 on Saturdays: red line from Alameda to São Sebastião, 2 stops. Modern and contemporary art in a new Kengo Kuma building and garden", "€12", L.gulbenkian, "gulbenkian")),
@@ -777,7 +781,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   document.getElementById("bookList").addEventListener("change", e => {
     const cb = e.target.closest("input[data-id]"); if (!cb) return;
     if (cb.checked) booked[cb.dataset.id] = true; else delete booked[cb.dataset.id];
-    saveBooked(booked); renderBook();
+    saveBooked(booked); renderBook(); renderDays();
   });
 
   // ---------- helpers ----------
@@ -877,7 +881,8 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   }
 
   const TAG = { core: "Core", opt: "Optional", food: "Meal", rest: "Break" };
-  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
+  const tixTag = b => booked[b] ? `<a class="tag tag-tix done" href="#book">Booked</a>` : `<a class="tag tag-tix" href="#book">Book ahead</a>`;
+  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.b ? tixTag(i.b) : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
   const DAY0 = Date.UTC(2026, 11, 12);
   const isoOf = i => new Date(DAY0 + i * 864e5).toISOString().slice(0, 10);
   const TODAY = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
