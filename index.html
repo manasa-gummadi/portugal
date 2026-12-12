@@ -428,7 +428,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   const STAYS = [
     { city: "Porto", nights: 3, dates: "Sun Dec 13 – Wed Dec 16", addr: "Praça do Marquês de Pombal 66, 4th floor", map: gmap("Praça do Marquês de Pombal 66, Porto, Portugal"),
-      inout: "Check-in after 16:00 · check-out by 11:00", short: "Dec 13–16", tin: "16:00", tout: "11:00", metro: "Metro Marquês (yellow)",
+      inout: "Check-in from 10:00 · check-out by 11:00", short: "Dec 13–16", tin: "10:00", tout: "11:00", metro: "Metro Marquês (yellow)",
       find: "The building has a Caixa Geral de Depósitos bank on the ground floor and a church in front. Ring the buzzer marked 'Praça 66'.",
       near: [
         "Metro Marquês (yellow line D) is right outside: Trindade 2 stops, Aliados 3, São Bento 4, Jardim do Morro in Gaia 5.",
@@ -556,17 +556,16 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const D12 = { d: "Sat Dec 12", p: "Atlanta → Porto", travel: true, items: [I("Overnight flight from Atlanta, landing in Porto at 9:30 on Sunday.")] };
   const D13 = { d: "Sun Dec 13", p: "Porto, an easy first day", items: [
     at("9:30", I("Land in Porto. Passport control is slower now that the EU takes fingerprints and a photo on first entry, so with bags for 10, allow until about 11:00.")),
-    at("11:20", I("Hand all the bags to Bounce at arrivals. They deliver them to the Porto flat at 17:20.")),
-    at("11:30", I("Buy a metro card for each person at the airport station machines, then purple line E (toward Estádio do Dragão) to Trindade, about 25 minutes, and change to the yellow line for São Bento, 2 stops. Validate on every trip", "€2.55 first ride", L.metroPorto)),
-    at("12:20", I("Walk down Rua das Flores to the river: a pedestrian street of tiled houses, cafés and old shops. The free Vitória viewpoint is a few minutes' detour just above it", "", "", "rua-flores")),
-    at("13:00", M("Lunch by the river in Ribeira. Book a table for 10; Sunday lunch is busy.")),
-    at("14:00", C("Walk the Ribeira riverfront and cross the lower deck of the Dom Luís I bridge to Gaia.")),
-    at("14:30", C("Cálem port cellar Tour & Taste, about an hour", "from €22", L.calem)),
-    at("15:45", R("Coffee on the Gaia riverfront.")),
+    at("11:15", I("Buy a metro card for each person at the airport station machines, then purple line E (toward Estádio do Dragão) to Trindade, about 25 minutes, and change to the yellow line for Marquês, 2 stops. Validate on every trip", "€2.55 first ride", L.metroPorto)),
+    at("12:00", I("Early check-in at the flat (from 10:00). Drop the bags and freshen up.")),
+    at("12:30", I("Yellow line from Marquês to São Bento, 4 stops, then walk down Rua das Flores to the river: a pedestrian street of tiled houses, cafés and old shops. The free Vitória viewpoint is a few minutes' detour just above it", "", "", "rua-flores")),
+    at("13:15", M("Lunch by the river in Ribeira. Book a table for 10; Sunday lunch is busy.")),
+    at("14:15", C("Walk the Ribeira riverfront and cross the lower deck of the Dom Luís I bridge to Gaia.")),
+    at("14:45", C("Cálem port cellar Tour & Taste, about an hour", "from €22", L.calem)),
+    at("15:50", R("Coffee on the Gaia riverfront.")),
     at("16:30", I("Gaia cable car up to Jardim do Morro (runs until 18:00). In strong wind it stops; then it's a steep 15-minute walk or a taxi", "€7", L.cablecar, "cable-car")),
-    at("16:45", I("Two people go ahead to the flat for the 17:20 bag delivery: yellow line from Jardim do Morro to Marquês, about 10 minutes.")),
     at("17:05", C("Sunset at Jardim do Morro, looking back over Ribeira", "", "", "jardim-morro")),
-    at("17:20", I("Everyone else: yellow line to Marquês. Check in from 16:00.")),
+    at("17:30", I("Yellow line from Jardim do Morro back to Marquês, about 10 minutes.")),
     at("18:00", R("Rest at the flat.")),
     at("19:30", M("Dinner near the flat, around Praça do Marquês. Many restaurants close on Sunday evenings, so pick one and book ahead."))
   ], alts: [
@@ -735,7 +734,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "joanina", when: "Now", sub: "fixed entry time", what: "Joanina Library, Coimbra, Wed Dec 16 (11:00 entry)", links: [["University of Coimbra", L.uc]], note: "€16.50 with the University and Science Museum. Tickets can't be exchanged." },
     { id: "lello", when: "Now", sub: "first slot of the day", what: "Livraria Lello, Mon Dec 14", links: [["Lello tickets", L.lello]], note: "€15.95, credited toward a book. Entry is valid for 60 minutes from your slot." },
     { id: "bolsa", when: "Now", sub: "no same-day online sales", what: "Palácio da Bolsa tour, Mon Dec 14", links: [["Book a tour", L.bolsa]], note: "Tour language goes by arrival order. Non-refundable." },
-    { id: "calem", when: "Now", sub: "", what: "Cálem port cellar Tour & Taste, Sun Dec 13 (about 14:30)", links: [["Cálem", L.calem]], note: "Book an English slot. For a fado night in Porto, the evening Tour, Taste & Fado on Mon Dec 14 is an option (pick it or the Taste Porto food tour)." },
+    { id: "calem", when: "Now", sub: "", what: "Cálem port cellar Tour & Taste, Sun Dec 13 (about 14:45)", links: [["Cálem", L.calem]], note: "Book an English slot. For a fado night in Porto, the evening Tour, Taste & Fado on Mon Dec 14 is an option (pick it or the Taste Porto food tour)." },
     { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Thu Dec 17", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
     { id: "clerigos", when: "Now", sub: "", what: "Clérigos Tower, Mon Dec 14", links: [["Tickets", L.clerigos]], note: "€10." },
     { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant bookings: Sunday lunch in Ribeira and Sunday dinner near the Porto flat (Dec 13), lunch in Coimbra (Dec 16), and Saturday dinner (Dec 19)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you. Café Santiago (Monday) takes no bookings, so queue early." },
@@ -874,7 +873,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     document.getElementById("sumAll").innerHTML = `
       <div class="eyebrow">Tickets in the estimate</div>
       <ul class="plain">${TICKETS.map(([t, e]) => `<li>${esc(t)}: €${e % 1 ? e.toFixed(2) : e}</li>`).join("")}</ul>
-      <p class="note">Not included: optional extras such as the Moorish Castle, São Francisco church, the cathedrals, MAAT, the food tours, Cristo Rei and luggage storage. Euros are converted at $1.16.</p>`;
+      <p class="note">Not included: optional extras such as the Moorish Castle, São Francisco church, the cathedrals, MAAT, the food tours and Cristo Rei. Euros are converted at $1.16.</p>`;
   }
 
   const TAG = { core: "Core", opt: "Optional", food: "Meal", rest: "Break" };
