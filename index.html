@@ -236,6 +236,7 @@ section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 12
 .day .alts-h { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 .day .alts li { grid-template-columns: minmax(0, 1fr) auto; font-size: 0.94rem; }
 .day li .txt { min-width: 0; }
+.day li .tm .wk { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 500; line-height: 1.2; color: var(--muted); white-space: normal; }
 .day .tag, .legend .tag { display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 4px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; }
 .tag-core { background: var(--cobalt); color: var(--surface); }
 .tag-opt { background: var(--line); color: var(--muted); }
@@ -665,6 +666,17 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   const DAYS = [D14, D15, DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
 
+  // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
+  const WALK = {
+    "Mon Dec 14": { "9:00": 6, "9:45": 2, "10:00": 3, "11:20": 4, "12:00": 2, "14:00": 8, "14:15": 3, "14:30": 4, "15:15": 5, "18:30": 2 },
+    "Tue Dec 15": { "Pinhão's tiled station": 4 },
+    "Wed Dec 16": { "16:00": 10, "17:00": 5 },
+    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
+    "Fri Dec 18": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
+    "Sat Dec 19": { "12:30": 15, "14:15": 3, "16:30": 25 }
+  };
+  DAYS.forEach(d => { const m = WALK[d.d] || {}; d.items = d.items.map(i => { const k = Object.keys(m).find(k => k === i.tm || (!i.tm && i.t.startsWith(k))); return k ? Object.assign({}, i, { w: m[k] }) : i; }); });
+
   // ---------- booking timeline ----------
   const BOOK = [
     { id: "natal", fixed: true, when: "Now", sub: "on sale since Nov 5", what: "Óbidos Vila Natal Christmas village, Wed Dec 16, 16:00 session", links: [["obidos.bol.pt", L.natal]], note: "Hourly sessions. Monday–Thursday last entry 17:00." },
@@ -773,7 +785,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   const TAG = { core: "Core", opt: "Optional", food: "Meal", rest: "Break" };
   const tixTag = b => booked[b] ? `<a class="tag tag-tix done" href="#book">Booked</a>` : `<a class="tag tag-tix" href="#book">Book ahead</a>`;
-  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.b ? tixTag(i.b) : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
+  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}${i.w ? `<span class="wk">${i.w} min walk</span>` : ""}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.b ? tixTag(i.b) : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
   const isoOf = x => "2026-12-" + x.d.match(/\d+$/)[0].padStart(2, "0");
   const TODAY = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
   let openDays = null;
