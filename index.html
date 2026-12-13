@@ -515,7 +515,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // tix("id", item) marks a ticket to buy ahead; id matches a BOOK item
   const tix = (b, x) => Object.assign({}, x, { b });
 
-  const D12 = { d: "Sat Dec 12", p: "Atlanta → Porto", travel: true, items: [I("Overnight flight from Atlanta, landing in Porto at 9:30 on Sunday.")] };
   const D14 = { d: "Mon Dec 14", p: "Porto", items: [
     at("8:40", I("Metro from Marquês to Aliados, 3 stops (about 5 minutes), or a 20-minute walk downhill.")),
     at("9:00", tix("lello", C("Livraria Lello bookshop, first timed slot of the day", "€15.95", L.lello))),
@@ -531,7 +530,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("15:30", R("Coffee at the Majestic Café, further down Rua de Santa Catarina", "", L.majestic, "majestic")),
     at("16:15", O("Igreja de Santo Ildefonso's blue-tiled facade, on Praça da Batalha at the bottom of the street", "", "", "santo-ildefonso")),
     at("16:30", R("Break at the flat: 20–25 minutes' walk uphill from Batalha, or a taxi.")),
-    at("17:50", O("Walk down to Avenida dos Aliados for the Christmas lights and tree, 15–20 minutes, or the yellow line.")),
+    at("17:50", C("Walk down to Avenida dos Aliados for the Christmas lights and tree, 15–20 minutes, or the yellow line.")),
     at("18:30", M("Dinner at Brasão Aliados, booked. Just off Avenida dos Aliados on Rua Ramalho Ortigão; known for francesinhas", "", "", "francesinha")),
     I("Home: 15–20 minutes' walk uphill from Aliados, or the yellow line to Marquês.")
   ], alts: [
@@ -612,11 +611,11 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ], alts: [
     tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
     O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00), in place of the cathedral", "€10", L.pantheon, "pantheon"),
-    I("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner.")
+    O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner.")
   ] };
   const FRI_BELEM = { d: "Fri Dec 18", p: "Lisbon: Belém + Cacilhas", items: BELEM_AM.concat([
     at("12:45", O("MAAT, the riverside art and architecture museum; walking over its curved roof is free (closed Tuesdays). Good if it rains", "€16", L.maat, "maat")),
-    at("14:00", C("LX Factory on the way back, for the Ler Devagar bookshop in an old printing hall, plus shops and street art", "", "", "lx-factory")),
+    at("14:00", O("LX Factory on the way back, for the Ler Devagar bookshop in an old printing hall, plus shops and street art", "", "", "lx-factory")),
     at("14:45", M("Late lunch at Time Out Market by Cais do Sodré", "", L.timeout)),
     at("16:00", I("Ferry from Cais do Sodré to Cacilhas, about 10 minutes.")),
     at("16:20", O("Cristo Rei, a short bus or taxi ride from the ferry (open until 18:00)", "€10", "", "cristo-rei")),
@@ -625,8 +624,8 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("19:00", PF_DINNER),
     PF_HOME
   ]), alts: [
-    R("If people are tired: skip LX Factory and rest at the flat after lunch (green line, about 15 minutes each way) before the 16:00 ferry."),
-    I("If it's pouring: skip the ferry and eat by Cais do Sodré.")
+    O("If people are tired: skip LX Factory and rest at the flat after lunch (green line, about 15 minutes each way) before the 16:00 ferry."),
+    O("If it's pouring: skip the ferry and eat by Cais do Sodré.")
   ] };
 
   // both plans
@@ -654,7 +653,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [D12, "Overnight flight from Atlanta", ""],
     [D14, "Lello, Clérigos, the Bolsa, Ribeira, Bolhão, Brasão dinner", "Leave the flat 8:40 · Marquês metro"],
     [D15, "Douro wine tour, lunch, Pinhão cruise, quiet evening", "Pickup 9:00 at the flat"],
     [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
@@ -665,7 +663,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [D12, D14, D15, DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
+  const DAYS = [D14, D15, DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
 
   // ---------- booking timeline ----------
   const BOOK = [
