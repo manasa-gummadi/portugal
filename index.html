@@ -476,7 +476,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "bolhao", en: "English website, and guided tours in English", img: "bolhao", name: "Bolhão market", plan: "Porto · near Capela das Almas (closed Sundays)", cost: "Free to browse", text: "Porto's 19th-century market hall, reopened in 2022 after a full restoration. Stalls sell fish, cheese, cured meats and fruit, and small counters serve petiscos, Portugal's version of tapas. A good, cheap lunch stop." },
     { id: "majestic", en: "English menu", img: "majestic", name: "Majestic Café", plan: "Porto · Monday (closed Sundays)", cost: "Pricier than most cafés", text: "A 1921 Belle Époque café with carved wood, mirrors and waiters in jackets. A coffee and pastry is an affordable way to see the room. Expect a short queue." },
     { id: "francesinha", img: "francesinha", name: "Francesinha", plan: "Porto · Monday dinner", cost: "About €12–15 (est.)", text: "Porto's signature sandwich: bread layered with ham, sausage and steak, covered in melted cheese and a hot tomato-and-beer sauce, usually with fries. One is a full meal. Brasão Aliados, booked for Monday dinner, is known for them." },
-    { id: "bolsa", en: "Tours in English, Portuguese, Spanish or French", img: "bolsa", name: "Palácio da Bolsa's Arab Room", plan: "Porto · Monday", cost: "€14 guided tour", text: "The 19th-century stock exchange can only be seen on a 30-minute guided tour. It ends in the Arab Room, a gilded Moorish-style hall still used for state dinners." },
+    { id: "bolsa", en: "Tours in English, Portuguese, Spanish or French", img: "bolsa", name: "Palácio da Bolsa's Arab Room", plan: "Porto · next to São Francisco", cost: "€14 guided tour", text: "The 19th-century stock exchange can only be seen on a 30-minute guided tour. It ends in the Arab Room, a gilded Moorish-style hall still used for state dinners." },
     { id: "pinhao", en: "No language needed", img: "pinhao", name: "Pinhão station", plan: "Douro · Tue Dec 15, at the Pinhão cruise", cost: "Free", text: "The small station where the Douro train stops is decorated with tile panels of the river, the terraced vineyards and the grape harvest. It sits by the water, a short walk from the wine estates." },
     { id: "sao-francisco", img: "", name: "Igreja de São Francisco", plan: "Porto · Monday, next to the Bolsa", cost: "About €8 (est.), pay at the door", text: "A Gothic church in Ribeira whose interior is almost entirely covered in gilded Baroque woodcarving. The ticket includes a small museum and the catacombs beneath it. Open daily 9:00–19:00 in winter." },
     { id: "cable-car", img: "", name: "Gaia cable car", plan: "Porto · Sunday, the ride up to Jardim do Morro", cost: "€7 one way, €10 return", text: "A short cable car over the Gaia riverfront and the roofs of the port lodges, ending near the top of the Dom Luís I bridge and Jardim do Morro. Daily 10:00–18:00 until Dec 31." },
@@ -521,10 +521,9 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("9:00", tix("lello", C("Livraria Lello bookshop, first timed slot of the day", "€15.95", L.lello))),
     at("9:45", O("Carmo and Carmelitas churches, right next to Lello: the tiled side wall and the hidden house between them", "", "", "carmo")),
     at("10:00", O("Clérigos church and tower from outside, a minute from Lello. Free, no ticket")),
-    at("10:20", I("Walk down to the river, about 15 minutes.")),
-    at("10:40", C("Walk the Ribeira riverfront, from Praça da Ribeira along the quay to the Dom Luís I bridge and back.")),
-    at("11:20", O("Igreja de São Francisco, next door to the Bolsa: gilded Baroque interior and catacombs (pay at the door)", "~€8 (est.)", L.saofrancisco, "sao-francisco")),
-    at("12:00", tix("bolsa", C("Palácio da Bolsa guided tour, about 30 minutes, down by the river", "~€12–14 (est.)", L.bolsa, "bolsa"))),
+    at("10:20", C("Porto Cathedral: the view over the old town and the river from its square, and the tiled cloister. The church is free; the cloister costs a few euros", "€3–4", L.se)),
+    at("11:15", C("Walk the Ribeira riverfront, from Praça da Ribeira along the quay to the Dom Luís I bridge and back.")),
+    at("11:55", O("Igreja de São Francisco, by Praça da Ribeira: gilded Baroque interior and catacombs (pay at the door)", "~€8 (est.)", L.saofrancisco, "sao-francisco")),
     at("12:40", M("Lunch at Mercado Beira-Rio, a food hall across the lower deck of the Dom Luís I bridge in Gaia, about 10 minutes' walk. Stalls and shared tables, no booking.")),
     at("14:00", I("Back over the lower deck to the Funicular dos Guindais beside the bridge, up to Batalha, about 3 minutes. Pay at the station; Andante cards don't work.")),
     at("14:15", O("Igreja de Santo Ildefonso's blue-tiled facade, on Praça da Batalha by the funicular", "", "", "santo-ildefonso")),
@@ -536,7 +535,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     I("Home: 15–20 minutes' walk uphill from Aliados, or the yellow line to Marquês.")
   ], alts: [
     tix("tasteporto", O("Instead of lunch and the afternoon: Taste Porto food tour, Downtown & Bolhão or Vintage & Port, about 3.5 hours", "€89–95", L.tasteporto))
-  ], warn: "Hilly: Lello is up top and the Bolsa is by the river; the funicular saves the climb back up. With 10 people, do the Core sights first and add the rest as time allows." };
+  ], warn: "Hilly: Lello and the cathedral are up top and Ribeira is by the river; the funicular saves the climb back up. With 10 people, do the Core sights first and add the rest as time allows." };
   const D15 = { d: "Tue Dec 15", p: "Douro Valley", items: [
     at("8:50", I("Be ready outside the Porto flat, 10 minutes before pickup.")),
     at("9:00", C("Private Douro wine tour, in English", "", L.livingHome)),
@@ -654,7 +653,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [D14, "Lello, Ribeira, the Bolsa, Santa Catarina, Brasão dinner", "Leave the flat 8:40 · Marquês metro"],
+    [D14, "Lello, the cathedral, Ribeira, Santa Catarina, Brasão dinner", "Leave the flat 8:40 · Marquês metro"],
     [D15, "Douro wine tour, lunch, Pinhão cruise, quiet evening", "Pickup 9:00 at the flat"],
     [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
     [THU_CITY, "Chiado, Rossio, the castle, sunset, fado dinner", "Leave 9:30 · Alameda metro"],
@@ -668,7 +667,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Mon Dec 14": { "9:00": 6, "9:45": 2, "10:00": 3, "11:20": 4, "12:00": 2, "14:00": 8, "14:15": 3, "14:30": 4, "15:15": 5, "18:30": 2 },
+    "Mon Dec 14": { "9:00": 6, "9:45": 2, "10:00": 3, "10:20": 10, "11:15": 10, "11:55": 4, "14:00": 8, "14:15": 3, "14:30": 4, "15:15": 5, "18:30": 2 },
     "Tue Dec 15": { "Pinhão's tiled station": 4 },
     "Wed Dec 16": { "16:00": 10, "17:00": 5 },
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
@@ -686,7 +685,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "tower", when: "Now", sub: "timed 30-minute slots", what: "Belém Tower, Fri Dec 18 (about 11:15)", links: [["Tickets", L.tower]], note: "Reopened in 2026; each slot takes about 60 people. Book one after Jerónimos; they're a 10-minute walk apart." },
     { id: "joanina", when: "Now", sub: "fixed entry time", what: "Joanina Library, Coimbra, Wed Dec 16 (11:00 entry)", links: [["University of Coimbra", L.uc]], note: "€16.50 with the University and Science Museum. Tickets can't be exchanged." },
     { id: "lello", when: "Now", sub: "first slot of the day", what: "Livraria Lello, Mon Dec 14", links: [["Lello tickets", L.lello]], note: "€15.95, credited toward a book. Entry is valid for 60 minutes from your slot." },
-    { id: "bolsa", when: "Now", sub: "no same-day online sales", what: "Palácio da Bolsa tour, Mon Dec 14", links: [["Book a tour", L.bolsa]], note: "Tour language goes by arrival order. Non-refundable." },
     { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Thu Dec 17", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
     { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant bookings: lunch in Coimbra (Dec 16), and Saturday dinner (Dec 19)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
     { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Fri Dec 18, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
