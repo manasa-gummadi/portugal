@@ -547,18 +547,21 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("8:15", M("Breakfast near the flat, then check out.")),
     at("9:00", I("Driver pickup at the Porto flat.")),
     at("10:21", I("Coimbra, until 12:51.")),
-    at("10:30", tix("joanina", C("University of Coimbra: the courtyard and views, then the Joanina Library at 11:00 (timed tickets)", "€16.50", L.uc))),
+    at("10:30", tix("joanina", C("University of Coimbra: the Joanina Library at 11:00 (timed tickets), plus the palace halls and chapel. Mostly indoors; keep the courtyard short in the rain", "€16.50", L.uc))),
     at("12:00", M("Lunch in Coimbra. Book a table for 10.")),
     at("14:06", C("Nazaré, until 15:06: the Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
+    O("If it's raining: the Surfer Wall inside the lighthouse fort, a gallery of big-wave surfboards (small fee, 10:00–18:00)."),
     at("15:40", I("Óbidos, until 17:10.")),
-    at("16:00", tix("natal", C("Óbidos Vila Natal Christmas village, 16:00 session", "€12", L.natal))),
+    at("15:45", C("Rua Direita, the main street, decorated for Christmas, from the town gate up toward the castle.")),
+    at("16:00", tix("natal", O("Óbidos Vila Natal Christmas village, 16:00 session, if you get tickets. Mostly outdoors", "€12", L.natal))),
+    O("Instead of Vila Natal, or if it's pouring: Livraria de Santiago, a bookshop inside a church, and the tiled Igreja de Santa Maria, both just off Rua Direita."),
     at("17:00", C("Ginjinha in a chocolate cup on Rua Direita, on the way out", "", "", "ginjinha")),
     at("18:15", I("Dropped at the Lisbon flat.")),
     at("20:00", M("Dinner near the flat.")),
     O("If you have the energy: Wonderland Lisboa in Parque Eduardo VII (free, until 22:00), red line from Alameda to São Sebastião, 2 stops.")
   ], alts: [
     O("Instead of Vila Natal: walk part of the town walls, if it's dry and still light. No railings"),
-    O("Swap Nazaré for Alcobaça Monastery, about 20 minutes away", "€15", L.alcobaca)
+    O("If it's pouring: swap Nazaré for Alcobaça Monastery, about 20 minutes away and all indoors. Ask the driver", "€15", L.alcobaca)
   ], warn: "Rain is forecast. Dark after about 17:15. The Nazaré viewpoint and the Óbidos walls are exposed." };
   const THU_CITY = { d: "Thu Dec 17", p: "Lisbon: Chiado, Baixa + Alfama", items: [
     at("9:30", I("Green line from Alameda to Baixa-Chiado, about 12 minutes.")),
@@ -634,7 +637,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Wed Dec 16": { "16:00": 10, "17:00": 5 },
+    "Wed Dec 16": { "15:45": 5, "16:00": 5, "17:00": 5 },
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
     "Fri Dec 18": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
     "Sat Dec 19": { "12:30": 15, "14:15": 3, "16:30": 25 }
@@ -643,7 +646,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // ---------- booking timeline ----------
   const BOOK = [
-    { id: "natal", fixed: true, when: "Now", sub: "on sale since Nov 5", what: "Óbidos Vila Natal Christmas village, Wed Dec 16, 16:00 session", links: [["obidos.bol.pt", L.natal]], note: "Hourly sessions. Monday–Thursday last entry 17:00." },
+    { id: "natal", fixed: true, when: "Now", sub: "check for Dec 16", what: "Óbidos Vila Natal Christmas village, Wed Dec 16, 16:00 session", links: [["obidos.bol.pt", L.natal]], note: "Hourly sessions. Monday–Thursday last entry 17:00." },
     { id: "pena", when: "Now", sub: "fixed entry time", what: "Pena Palace, Sat Dec 19 (morning slot)", links: [["Parques de Sintra", L.pena]], note: "Essential (€20) or Full Tour (€45). Add the Moorish Castle (€15) on the same site if you want it." },
     { id: "regaleira", when: "Now", sub: "30-minute slots", what: "Quinta da Regaleira, Sat Dec 19 (about 14:30)", links: [["regaleira.pt", L.regaleira]], note: "Buying gives you a voucher. Then use '(Re)agendamento' on the same site to choose your time slot. English audio guide (€5) at the ticket office." },
     { id: "jeronimos", when: "Now", sub: "often sells out", what: "Jerónimos Monastery, Fri Dec 18 (9:30 opening)", links: [["Tickets", L.jeronimos]], note: "Buying gives you a voucher; then schedule your visit time on the same site. Closed Mondays." },
