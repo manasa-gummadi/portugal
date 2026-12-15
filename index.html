@@ -535,17 +535,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ], alts: [
     tix("tasteporto", O("Instead of lunch and the afternoon: Taste Porto food tour, Downtown & Bolhão or Vintage & Port, about 3.5 hours", "€89–95", L.tasteporto))
   ], warn: "Hilly: Lello and the cathedral are up top and Ribeira is by the river; the funicular saves the climb back up. With 10 people, do the Core sights first and add the rest as time allows." };
-  const D15 = { d: "Tue Dec 15", p: "Douro Valley", items: [
-    at("8:50", I("Be ready outside the Porto flat, 10 minutes before pickup.")),
-    at("9:00", C("Private Douro wine tour, in English", "", L.livingHome)),
-    C("Guided visit to a well-known winery, with 3 wine tastings."),
-    M("3-course lunch at a traditional restaurant, with Douro wine pairings. Included."),
-    C("Douro River cruise from Pinhão, 50 minutes."),
-    O("Pinhão's tiled station, a short walk from the river", "", "", "pinhao"),
-    C("Guided visit to a family-owned wine estate."),
-    I("Drop-off back at the flat."),
-    R("Evening off: a light dinner near the flat and an early night.")
-  ], warn: "Morning fog often fills the valley in December and usually lifts by midday. The wineries and the order of stops can change on the day." };
 
   // Lisbon pieces shared by both plans (times are set per day)
   const CARMO = C("Carmo Convent ruins, the roofless church left by the 1755 earthquake (Mon–Sat 10:00–18:00)", "~€7 (est.)", "", "carmo-convent");
@@ -576,11 +565,11 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const DRIVE_LIS = { d: "Wed Dec 16", p: "Porto → Lisbon via Coimbra, Nazaré, Óbidos", travel: true, items: [
     at("8:15", M("Breakfast near the flat, then check out.")),
     at("9:00", I("Driver pickup at the Porto flat.")),
-    at("10:25", I("Coimbra, until 12:55.")),
+    at("10:21", I("Coimbra, until 12:51.")),
     at("10:30", tix("joanina", C("University of Coimbra: the courtyard and views, then the Joanina Library at 11:00 (timed tickets)", "€16.50", L.uc))),
     at("12:00", M("Lunch in Coimbra. Book a table for 10.")),
-    at("14:15", C("Nazaré, 1 hour: the Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
-    at("15:50", I("Óbidos, until 17:15.")),
+    at("14:06", C("Nazaré, until 15:06: the Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
+    at("15:40", I("Óbidos, until 17:10.")),
     at("16:00", tix("natal", C("Óbidos Vila Natal Christmas village, 16:00 session", "€12", L.natal))),
     at("17:00", C("Ginjinha in a chocolate cup on Rua Direita, on the way out", "", "", "ginjinha")),
     at("18:15", I("Dropped at the Lisbon flat.")),
@@ -653,7 +642,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // one-line summary and start for each day
   const META = [
     [D14, "Lello, the cathedral, Ribeira, Santa Catarina, Brasão dinner", "Leave the flat 9:40 · Marquês metro"],
-    [D15, "Douro wine tour, lunch, Pinhão cruise, quiet evening", "Pickup 9:00 at the flat"],
     [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
     [THU_CITY, "Chiado, Rossio, the castle, sunset, fado dinner", "Leave 9:30 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
@@ -662,12 +650,11 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [D14, D15, DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
+  const DAYS = [D14, DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
     "Mon Dec 14": { "10:00": 6, "10:45": 2, "11:00": 3, "11:20": 10, "12:15": 10, "12:45": 5, "14:50": 12, "15:40": 8, "15:50": 3, "16:00": 9, "18:30": 2 },
-    "Tue Dec 15": { "Pinhão's tiled station": 4 },
     "Wed Dec 16": { "16:00": 10, "17:00": 5 },
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
     "Fri Dec 18": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
