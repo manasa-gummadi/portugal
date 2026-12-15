@@ -545,18 +545,21 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // Wed: Porto → Lisbon with stops
   const DRIVE_LIS = { d: "Wed Dec 16", p: "Porto → Lisbon via Coimbra, Nazaré, Óbidos", travel: true, items: [
     at("8:15", M("Breakfast near the flat, then check out.")),
-    at("9:00", I("Driver pickup at the Porto flat.")),
-    at("10:21", I("Coimbra, until 12:51.")),
+    at("9:00", I("Driver pickup at the Porto flat. About 1h20 to Coimbra.")),
+    at("10:21", I("Coimbra: 2h30 stop, until 12:51.")),
     at("10:30", tix("joanina", C("University of Coimbra: the Joanina Library at 11:00 (timed tickets), plus the palace halls and chapel. Mostly indoors; keep the courtyard short in the rain", "€16.50", L.uc))),
     at("12:00", M("Lunch in Coimbra. Book a table for 10.")),
-    at("14:06", C("Nazaré, until 15:06: the Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
+    at("12:51", I("Drive to Nazaré, about 1h15.")),
+    at("14:06", C("Nazaré: 1-hour stop, until 15:06. The Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
     O("If it's raining: the Surfer Wall inside the lighthouse fort, a gallery of big-wave surfboards (small fee, 10:00–18:00)."),
-    at("15:40", I("Óbidos, until 17:10.")),
+    at("15:06", I("Drive to Óbidos, about 35 minutes.")),
+    at("15:40", I("Óbidos: 1h30 stop, until 17:10.")),
     at("15:45", C("Rua Direita, the main street, decorated for Christmas, from the town gate up toward the castle.")),
     at("16:00", tix("natal", O("Óbidos Vila Natal Christmas village, 16:00 session, if you get tickets. Mostly outdoors", "€12", L.natal))),
     O("Instead of Vila Natal, or if it's pouring: Livraria de Santiago, a bookshop inside a church, and the tiled Igreja de Santa Maria, both just off Rua Direita."),
     at("17:00", C("Ginjinha in a chocolate cup on Rua Direita, on the way out", "", "", "ginjinha")),
-    at("18:15", I("Dropped at the Lisbon flat.")),
+    at("17:10", I("Drive to Lisbon, about 1 hour.")),
+    at("18:15", I("Dropped at the Lisbon flat, about 18:15.")),
     at("20:00", M("Dinner near the flat.")),
     O("If you have the energy: Wonderland Lisboa in Parque Eduardo VII (free, until 22:00), red line from Alameda to São Sebastião, 2 stops.")
   ], alts: [
