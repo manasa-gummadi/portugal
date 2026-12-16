@@ -299,16 +299,13 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
   <section id="know">
     <h2>Know before you go</h2>
     <div class="weather">
-      <div class="wx"><span>Sun 13 · Porto</span><b class="num">59° / 42°</b><span>Sunny</span></div>
-      <div class="wx"><span>Mon 14 · Porto</span><b class="num">60° / 45°</b><span>Sunny</span></div>
-      <div class="wx"><span>Tue 15 · Douro</span><b class="num">50° / 37°</b><span>Morning fog, dry</span></div>
-      <div class="wx"><span>Wed 16 · Coimbra, Óbidos</span><b class="num">59° / 43°</b><span>Rain likely</span></div>
-      <div class="wx"><span>Thu 17 · Lisbon</span><b class="num">58° / 50°</b><span>Showers likely</span></div>
-      <div class="wx"><span>Fri 18 · Lisbon</span><b class="num">59° / 48°</b><span>Mostly dry</span></div>
-      <div class="wx"><span>Sat 19 · Sintra</span><b class="num">58° / 47°</b><span>Mostly dry</span></div>
-      <div class="wx"><span>Sun 20 · Lisbon</span><b class="num">61° / 52°</b><span>Chance of drizzle</span></div>
+      <div class="wx"><span>Wed 16 · Coimbra → Lisbon</span><b class="num">59° / 46°</b><span>Rain, dry evening</span></div>
+      <div class="wx"><span>Thu 17 · Lisbon</span><b class="num">61° / 53°</b><span>Mostly dry, rain at night</span></div>
+      <div class="wx"><span>Fri 18 · Sintra</span><b class="num">60° / 57°</b><span>Cloudy, mostly dry</span></div>
+      <div class="wx"><span>Sat 19 · Lisbon</span><b class="num">62° / 55°</b><span>Mostly dry, very windy</span></div>
+      <div class="wx"><span>Sun 20 · Lisbon</span><b class="num">58° / 55°</b><span>Cloudy, dry, breezy</span></div>
     </div>
-    <p class="note">Forecast from Dec 10, °F. Sunset about 5:05 pm in Porto, 5:15 pm in Lisbon.</p>
+    <p class="note">Forecast from Dec 16, °F. Sunset about 5:05 pm in Porto, 5:15 pm in Lisbon.</p>
     <div class="grid2">
       <div class="panel">
         <h3>Getting around</h3>
@@ -380,8 +377,8 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { img: "obidos", name: "Óbidos", when: "Wed Dec 16", text: "A whitewashed medieval town enclosed by walls you can walk along. Every December it becomes Óbidos Vila Natal, a Christmas village with lights, shows and stalls.", dec: "Vila Natal runs Nov 27 – Jan 3. Mon–Thu 10:00–18:00, Fri–Sun 10:00–21:00.", time: "Day trip", cost: "Vila Natal €12. Walls and town free." },
     { region: "Lisbon and around" },
     { img: "lisbon", name: "Lisbon", when: "Wed–Sun · 4 nights", text: "Pastel buildings on seven hills, yellow trams, and viewpoints over the Tagus. Alfama, the oldest quarter, is where fado was born.", dec: "Wonderland Lisboa Christmas market in Parque Eduardo VII (free) and a market in Rossio.", time: "3–5 nights", cost: "Castle €17. Tram €3.30." },
-    { img: "belem", name: "Belém", when: "Fri Dec 18", text: "The riverside district of the Age of Discovery: Jerónimos Monastery, Belém Tower, and the custard tarts at Pastéis de Belém, made there since 1837.", dec: "Monastery and tower close Mondays. Book timed slots.", time: "Half a day", cost: "Monastery €18. Tower €15." },
-    { img: "sintra", name: "Sintra", when: "Day trip · Sat Dec 19", text: "Romantic palaces in misty hills: the red-and-yellow Pena Palace, the Moorish castle walls, and Quinta da Regaleira's spiral 'initiation well'.", dec: "Pena entry is by fixed time slot. Often foggy and cool, so dress warmly.", time: "Full day", cost: "Pena €20. Regaleira €20. Moorish Castle €15." },
+    { img: "belem", name: "Belém", when: "Sat Dec 19", text: "The riverside district of the Age of Discovery: Jerónimos Monastery, Belém Tower, and the custard tarts at Pastéis de Belém, made there since 1837.", dec: "Monastery and tower close Mondays. Book timed slots.", time: "Half a day", cost: "Monastery €18. Tower €15." },
+    { img: "sintra", name: "Sintra", when: "Day trip · Fri Dec 18", text: "Romantic palaces in misty hills: the red-and-yellow Pena Palace, the Moorish castle walls, and Quinta da Regaleira's spiral 'initiation well'.", dec: "Pena entry is by fixed time slot. Often foggy and cool, so dress warmly.", time: "Full day", cost: "Pena €20. Regaleira €20. Moorish Castle €15." },
   ];
 
   const CITY = {
@@ -493,14 +490,14 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "fado", en: "Sung in Portuguese everywhere; Clube de Fado books in English", img: "fado", name: "Fado", plan: "Lisbon · Alfama evening", cost: "Free with drinks, or €78 dinner show", text: "Portugal's soulful, melancholy song, a UNESCO-listed tradition born in Alfama. At Tasca do Chico it's informal: no reservations, no cover charge, just order drinks and arrive early. Clube de Fado is a full dinner and show." },
     { id: "pasteis", en: "English website; order at the counter", img: "pasteis", name: "Pastéis de Belém", plan: "Lisbon · Belém day", cost: "About €1.40 each", text: "Custard tarts baked here since 1837 to a recipe linked to the Jerónimos monks next door. Skip the takeaway line and sit in the tiled rooms inside. Ask for cinnamon and powdered sugar on top." },
     { id: "lx-factory", en: "Shops and restaurants are tourist-friendly; its website is currently down", img: "lx-factory", name: "LX Factory", plan: "Lisbon · Belém day", cost: "Free", text: "A 19th-century industrial complex under the 25 de Abril bridge, now full of shops, street art and restaurants. Its Ler Devagar bookshop fills an old printing hall. There's a market on Sundays." },
-    { id: "cacilhas", en: "Ferry info and Ponto Final bookings are Portuguese-only", img: "cacilhas", name: "Cacilhas and Ponto Final", plan: "Lisbon · Friday evening", cost: "Ferry about €1.50 (est.)", text: "A 10-minute ferry from Cais do Sodré crosses the river to Cacilhas. Walk along the waterfront to Ponto Final, a restaurant on an old pier with tables at the water's edge and a view of Lisbon and the bridge. Book by phone. It may close for winter from Dec 20, so it's planned before then. If it is full, seafood restaurants line the street by the ferry pier." },
+    { id: "cacilhas", en: "Ferry info and Ponto Final bookings are Portuguese-only", img: "cacilhas", name: "Cacilhas and Ponto Final", plan: "Lisbon · Saturday evening", cost: "Ferry about €1.50 (est.)", text: "A 10-minute ferry from Cais do Sodré crosses the river to Cacilhas. Walk along the waterfront to Ponto Final, a restaurant on an old pier with tables at the water's edge and a view of Lisbon and the bridge. Book by phone. It may close for winter from Dec 20, so it's planned before then. If it is full, seafood restaurants line the street by the ferry pier." },
     { id: "carmo-convent", img: "", name: "Carmo Convent ruins", plan: "Lisbon · Chiado", cost: "About €7 (est.)", text: "A Gothic church whose roof fell in the 1755 earthquake and was never rebuilt. The open nave and a small archaeology museum remain. Closed Sundays." },
     { id: "vida-portuguesa", en: "English website", img: "", name: "A Vida Portuguesa", plan: "Lisbon · Chiado", cost: "Free to browse", text: "Shops selling classic Portuguese brands: soaps, tinned fish, ceramics and stationery. The Chiado shop is open daily, and the Intendente shop fills an old tile factory." },
     { id: "se-lisboa", img: "", name: "Lisbon Cathedral (Sé)", plan: "Lisbon · Alfama day", cost: "Church free; cloister about €7 (est.)", text: "Lisbon's 12th-century cathedral, built like a fortress, at the foot of Alfama. Tourist visits Monday to Saturday; closed to visitors on Sundays." },
     { id: "pantheon", img: "", name: "National Pantheon", plan: "Lisbon · Alfama day", cost: "€10", text: "A white domed church where Portugal's national figures, including the fado singer Amália Rodrigues, are buried. The terrace around the dome has wide views over Alfama and the river. Closed Mondays." },
     { id: "maat", en: "English website", img: "", name: "MAAT", plan: "Lisbon · Belém day", cost: "€16", text: "A museum of art, architecture and technology in a curved, tiled building on the river at Belém. You can walk over its roof for free. Closed Tuesdays." },
-    { id: "gulbenkian", en: "English website", img: "", name: "Calouste Gulbenkian Museum", plan: "Lisbon · Saturday evening, or any rainy day", cost: "€12 for the Modern Collection; closed Tuesdays", text: "Two museums in one garden, 2 stops from your flat on the red line (São Sebastião). The Modern Collection (CAM), in a new Kengo Kuma building, stays open until 21:00 on Saturdays, so it fits after Sintra. The Founder's Collection, a superb private collection from Egyptian art to Lalique jewellery, reopened in July 2026 and closes at 18:00, so it makes a good rainy-day swap on another day." },
-    { id: "cristo-rei", img: "", name: "Cristo Rei", plan: "Lisbon · Friday, across the river", cost: "€10 to go up (at the door only); base viewpoint free", text: "The giant statue of Christ in Almada, with a lift to a high viewing terrace. Open daily 10:00–18:00, so go before dinner at Ponto Final; it's a short bus or taxi ride from the Cacilhas ferry." },
+    { id: "gulbenkian", en: "English website", img: "", name: "Calouste Gulbenkian Museum", plan: "Lisbon · Thursday, if it rains", cost: "€12 for the Modern Collection; closed Tuesdays", text: "Two museums in one garden, 2 stops from your flat on the red line (São Sebastião). The Modern Collection (CAM), in a new Kengo Kuma building, stays open until 21:00 on Saturdays. The Founder's Collection, a superb private collection from Egyptian art to Lalique jewellery, reopened in July 2026 and closes at 18:00, so it makes a good rainy-day swap on another day." },
+    { id: "cristo-rei", img: "", name: "Cristo Rei", plan: "Lisbon · Saturday, across the river", cost: "€10 to go up (at the door only); base viewpoint free", text: "The giant statue of Christ in Almada, with a lift to a high viewing terrace. Open daily 10:00–18:00, so go before dinner at Ponto Final; it's a short bus or taxi ride from the Cacilhas ferry." },
     { id: "santa-luzia", img: "", name: "Santa Luzia and Portas do Sol viewpoints", plan: "Lisbon · Alfama day", cost: "Free", text: "Two neighbouring terraces on the climb from the cathedral to the castle. Santa Luzia has tiled walls and a vine-covered pergola; Portas do Sol looks straight down over Alfama's rooftops to the river. Tram 28 stops beside both." },
     { id: "mexicana", img: "", name: "Pastelaria Mexicana", plan: "Lisbon · any morning, on your street", cost: "Café prices", text: "A listed pastry shop at Av. Guerra Junqueiro 30C, a few doors from your Lisbon flat, with its 1960s modernist interior intact. It bakes its own pastries, including bolo-rei at Christmas. Open daily 7:30–22:00." },
     { id: "piriquita", en: "Portuguese site; order at the counter", img: "", name: "Piriquita", plan: "Sintra day, and near your Lisbon flat", cost: "A box of travesseiros from €8.80", text: "The Sintra bakery on Rua das Padarias, open since 1862 and known for travesseiros (puff-pastry 'pillows' filled with almond and egg cream) and queijadas (small cheese tarts). Its Lisbon shop on Avenida de Roma is up the road from your flat (Tuesday to Sunday 10:00–19:00)." },
@@ -583,14 +580,14 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("15:30", CASTLE),
     at("17:15", GRACA),
     at("17:45", TRAM28),
-    at("20:00", FADO),
-    HOME_ALFAMA
+    at("20:00", M("Dinner in Alfama or near the flat. Book a table for 10."))
   ], alts: [
     tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
     O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00), in place of the cathedral", "€10", L.pantheon, "pantheon"),
-    O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner.")
+    O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner."),
+    O("Or, if it's pouring: the Gulbenkian museums instead of the castle afternoon (until 18:00), red line from Alameda to São Sebastião, 2 stops", "€12", L.gulbenkian, "gulbenkian")
   ] };
-  const FRI_BELEM = { d: "Fri Dec 18", p: "Lisbon: Belém + Cacilhas", items: BELEM_AM.concat([
+  const FRI_BELEM = { d: "Sat Dec 19", p: "Lisbon: Belém + Cacilhas", items: BELEM_AM.concat([
     at("12:45", O("MAAT, the riverside art and architecture museum; walking over its curved roof is free (closed Tuesdays). Good if it rains", "€16", L.maat, "maat")),
     at("14:00", O("LX Factory on the way back, for the Ler Devagar bookshop in an old printing hall, plus shops and street art", "", "", "lx-factory")),
     at("14:45", M("Late lunch at Time Out Market by Cais do Sodré", "", L.timeout)),
@@ -603,12 +600,12 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ]), alts: [
     O("If people are tired: skip LX Factory and rest at the flat after lunch (green line, about 15 minutes each way) before the 16:00 ferry."),
     O("If it's pouring: skip the ferry and eat by Cais do Sodré.")
-  ] };
+  ], warn: "Very windy forecast, with gusts over 30 mph. The riverfront, the ferry and the walk to Ponto Final are exposed." };
 
   // both plans
-  const SAT = { d: "Sat Dec 19", p: "Sintra", items: [
+  const SAT = { d: "Fri Dec 18", p: "Sintra", items: [
     at("8:15", I("Green line from Alameda to Rossio (about 10 minutes), then the train to Sintra, about 40 minutes. A 24-hour Carris/Metro/CP ticket covers both", "€11.40 / day", L.cpLis)),
-    at("9:15", I("Up to Pena: three taxis or Ubers, about 10 minutes. The 434 bus queue can take 30+ minutes on a Saturday.")),
+    at("9:15", I("Up to Pena: three taxis or Ubers, about 10 minutes. The 434 bus queue can take 30+ minutes.")),
     at("10:00", tix("pena", C("Pena Palace 'Essential' visit at a fixed entry time; allow about 3 hours with the walk up through the park", "€20", L.pena))),
     at("12:30", O("Moorish Castle walls (same ticket site). Adds about an hour, so book Regaleira for about 15:30 instead", "€15", L.pena)),
     at("13:30", M("Lunch in Sintra's old town.")),
@@ -616,8 +613,9 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("14:30", tix("regaleira", C("Quinta da Regaleira and its initiation well, a 10-minute walk from the old town. English audio guide €5 at the ticket office", "€20", L.regaleira, "regaleira-well"))),
     at("16:30", I("Train back from Sintra to Rossio, about 40 minutes, then the green line to Alameda.")),
     at("17:30", R("Rest at the flat.")),
-    at("18:45", C("Gulbenkian Modern Collection (CAM), open until 21:00 on Saturdays: red line from Alameda to São Sebastião, 2 stops. Modern and contemporary art in a new Kengo Kuma building and garden", "€12", L.gulbenkian, "gulbenkian")),
-    at("20:30", M("Dinner near the museum or the flat."))
+    at("19:30", I("Taxi from the flat to Clube de Fado in Alfama, about 15 minutes.")),
+    at("20:00", FADO),
+    HOME_ALFAMA
   ], alts: [
     O("Instead of the Moorish Castle: the National Palace of Sintra in town", "€20", L.pena),
     O("Rainy-day backup: Queluz Palace, on the Sintra line at Queluz-Belas station", "€20", L.queluz, "queluz")
@@ -631,40 +629,40 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // one-line summary and start for each day
   const META = [
     [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
-    [THU_CITY, "Chiado, Rossio, the castle, sunset, fado dinner", "Leave 9:30 · Alameda metro"],
+    [THU_CITY, "Chiado, Rossio, the castle, sunset", "Leave 9:30 · Alameda metro"],
+    [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
-    [SAT, "Pena, Regaleira, Gulbenkian in the evening", "Leave 8:15 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [DRIVE_LIS, THU_CITY, FRI_BELEM, SAT, HOME_LIS];
+  const DAYS = [DRIVE_LIS, THU_CITY, SAT, FRI_BELEM, HOME_LIS];
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
     "Wed Dec 16": { "15:50": 5, "16:00": 5, "17:00": 5 },
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
-    "Fri Dec 18": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
-    "Sat Dec 19": { "12:30": 15, "14:15": 3, "16:30": 25 }
+    "Sat Dec 19": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
+    "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
   };
   DAYS.forEach(d => { const m = WALK[d.d] || {}; d.items = d.items.map(i => { const k = Object.keys(m).find(k => k === i.tm || (!i.tm && i.t.startsWith(k))); return k ? Object.assign({}, i, { w: m[k] }) : i; }); });
 
   // ---------- booking timeline ----------
   const BOOK = [
     { id: "natal", fixed: true, when: "Now", sub: "check for Dec 16", what: "Óbidos Vila Natal Christmas village, Wed Dec 16, 16:00 session", links: [["obidos.bol.pt", L.natal]], note: "Hourly sessions. Monday–Thursday last entry 17:00." },
-    { id: "pena", when: "Now", sub: "fixed entry time", what: "Pena Palace, Sat Dec 19 (morning slot)", links: [["Parques de Sintra", L.pena]], note: "Essential (€20) or Full Tour (€45). Add the Moorish Castle (€15) on the same site if you want it." },
-    { id: "regaleira", when: "Now", sub: "30-minute slots", what: "Quinta da Regaleira, Sat Dec 19 (about 14:30)", links: [["regaleira.pt", L.regaleira]], note: "Buying gives you a voucher. Then use '(Re)agendamento' on the same site to choose your time slot. English audio guide (€5) at the ticket office." },
-    { id: "jeronimos", when: "Now", sub: "often sells out", what: "Jerónimos Monastery, Fri Dec 18 (9:30 opening)", links: [["Tickets", L.jeronimos]], note: "Buying gives you a voucher; then schedule your visit time on the same site. Closed Mondays." },
-    { id: "tower", when: "Now", sub: "timed 30-minute slots", what: "Belém Tower, Fri Dec 18 (about 11:15)", links: [["Tickets", L.tower]], note: "Reopened in 2026; each slot takes about 60 people. Book one after Jerónimos; they're a 10-minute walk apart." },
+    { id: "pena", when: "Now", sub: "fixed entry time", what: "Pena Palace, Fri Dec 18 (morning slot)", links: [["Parques de Sintra", L.pena]], note: "Essential (€20) or Full Tour (€45). Add the Moorish Castle (€15) on the same site if you want it." },
+    { id: "regaleira", when: "Now", sub: "30-minute slots", what: "Quinta da Regaleira, Fri Dec 18 (about 14:30)", links: [["regaleira.pt", L.regaleira]], note: "Buying gives you a voucher. Then use '(Re)agendamento' on the same site to choose your time slot. English audio guide (€5) at the ticket office." },
+    { id: "jeronimos", when: "Now", sub: "often sells out", what: "Jerónimos Monastery, Sat Dec 19 (9:30 opening)", links: [["Tickets", L.jeronimos]], note: "Buying gives you a voucher; then schedule your visit time on the same site. Closed Mondays." },
+    { id: "tower", when: "Now", sub: "timed 30-minute slots", what: "Belém Tower, Sat Dec 19 (about 11:15)", links: [["Tickets", L.tower]], note: "Reopened in 2026; each slot takes about 60 people. Book one after Jerónimos; they're a 10-minute walk apart." },
     { id: "joanina", when: "Now", sub: "fixed entry time", what: "Joanina Library, Coimbra, Wed Dec 16 (11:00 and 11:40 entries)", links: [["University of Coimbra", L.uc]], note: "€16.50 with the University and Science Museum. Tickets can't be exchanged." },
-    { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Thu Dec 17", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
-    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant bookings: lunch in Coimbra (Dec 16), and Saturday dinner (Dec 19)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
-    { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Fri Dec 18, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
+    { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Fri Dec 18", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
+    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant bookings: lunch in Coimbra (Dec 16), and Thursday dinner (Dec 17)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
+    { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Sat Dec 19, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
     { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
     { id: "tastelisboa", when: "Optional", sub: "private groups on request", what: "Taste of Lisboa food walk, Thu Dec 17 morning", links: [["Taste of Lisboa", L.tastelisboa], ["Private group request", L.tastelisboaPrivate]], note: "Lisbon Roots or Lisbon Market walks from €99. Replaces the Thursday morning." },
-    { id: "sintrapalace", when: "Optional", sub: "", what: "National Palace of Sintra, Sat Dec 19 (instead of the Moorish Castle)", links: [["Parques de Sintra", L.pena]], note: "€20." },
-    { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Sat Dec 19 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€20 palace and gardens. On the Sintra train line at Queluz-Belas." }
+    { id: "sintrapalace", when: "Optional", sub: "", what: "National Palace of Sintra, Fri Dec 18 (instead of the Moorish Castle)", links: [["Parques de Sintra", L.pena]], note: "€20." },
+    { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Fri Dec 18 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€20 palace and gardens. On the Sintra train line at Queluz-Belas." }
   ];
   const BK_KEY = "portugal-trip-booked";
   function loadBooked() { try { return JSON.parse(localStorage.getItem(BK_KEY) || "{}") || {}; } catch (e) { return {}; } }
