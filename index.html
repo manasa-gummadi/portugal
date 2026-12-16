@@ -492,7 +492,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "cacilhas", en: "Ferry info and Ponto Final bookings are Portuguese-only", img: "cacilhas", name: "Cacilhas and Ponto Final", plan: "Lisbon · Saturday evening", cost: "Ferry about €1.50 (est.)", text: "A 10-minute ferry from Cais do Sodré crosses the river to Cacilhas. Walk along the waterfront to Ponto Final, a restaurant on an old pier with tables at the water's edge and a view of Lisbon and the bridge. Book by phone. It may close for winter from Dec 20, so it's planned before then. If it is full, seafood restaurants line the street by the ferry pier." },
     { id: "carmo-convent", img: "", name: "Carmo Convent ruins", plan: "Lisbon · Chiado", cost: "About €7 (est.)", text: "A Gothic church whose roof fell in the 1755 earthquake and was never rebuilt. The open nave and a small archaeology museum remain. Closed Sundays." },
     { id: "vida-portuguesa", en: "English website", img: "", name: "A Vida Portuguesa", plan: "Lisbon · Chiado", cost: "Free to browse", text: "Shops selling classic Portuguese brands: soaps, tinned fish, ceramics and stationery. The Chiado shop is open daily, and the Intendente shop fills an old tile factory." },
-    { id: "se-lisboa", img: "", name: "Lisbon Cathedral (Sé)", plan: "Lisbon · Alfama day", cost: "Church free; cloister about €7 (est.)", text: "Lisbon's 12th-century cathedral, built like a fortress, at the foot of Alfama. Tourist visits Monday to Saturday; closed to visitors on Sundays." },
+    { id: "se-lisboa", img: "", name: "Lisbon Cathedral (Sé)", plan: "Lisbon · Alfama, on the walk up to the castle", cost: "Church free; cloister about €7 (est.)", text: "Lisbon's 12th-century cathedral, built like a fortress, at the foot of Alfama. Tourist visits Monday to Saturday; closed to visitors on Sundays." },
     { id: "pantheon", img: "", name: "National Pantheon", plan: "Lisbon · Alfama day", cost: "€10", text: "A white domed church where Portugal's national figures, including the fado singer Amália Rodrigues, are buried. The terrace around the dome has wide views over Alfama and the river. Closed Mondays." },
     { id: "maat", en: "English website", img: "", name: "MAAT", plan: "Lisbon · Belém day", cost: "€16", text: "A museum of art, architecture and technology in a curved, tiled building on the river at Belém. You can walk over its roof for free. Closed Tuesdays." },
     { id: "gulbenkian", en: "English website", img: "", name: "Calouste Gulbenkian Museum", plan: "Lisbon · Thursday, if it rains", cost: "€12 for the Modern Collection; closed Tuesdays", text: "Two museums in one garden, 2 stops from your flat on the red line (São Sebastião). The Modern Collection (CAM), in a new Kengo Kuma building, stays open until 21:00 on Saturdays. The Founder's Collection, a superb private collection from Egyptian art to Lalique jewellery, reopened in July 2026 and closes at 18:00, so it makes a good rainy-day swap on another day." },
@@ -520,7 +520,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const ROSSIO = C("Rossio: the Christmas market (open until Dec 21)");
   const COMERCIO = C("The Rua Augusta arch and the Christmas tree in Praça do Comércio.");
   const BOLO = R("Coffee and bolo-rei, Portugal's Christmas cake, at Confeitaria Nacional", "", L.confeitaria, "bolo-rei");
-  const SE_LIS = O("Lisbon Cathedral (Sé). The church is free; the cloister and treasury are ticketed (Mon–Sat)", "~€7 (est.)", "", "se-lisboa");
   const LUZIA = C("Santa Luzia and Portas do Sol viewpoints, on the walk up to the castle", "", "", "santa-luzia");
   const CASTLE = C("São Jorge Castle and its views (last entry 17:30)", "€17", L.castle);
   const GRACA = C("Sunset from the Graça and Senhora do Monte viewpoints, about 15 minutes' walk from the castle", "", "", "graca");
@@ -549,15 +548,14 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("12:20", BOLO),
     at("12:45", COMERCIO),
     at("13:15", M("Lunch in Baixa.")),
-    at("14:30", SE_LIS),
-    at("15:10", LUZIA),
-    at("15:30", CASTLE),
+    at("14:30", LUZIA),
+    at("14:50", CASTLE),
     at("17:15", GRACA),
     at("17:45", TRAM28),
     at("20:00", M("Dinner in Alfama or near the flat. Book a table for 10."))
   ], alts: [
     tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
-    O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00), in place of the cathedral", "€10", L.pantheon, "pantheon"),
+    O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00)", "€10", L.pantheon, "pantheon"),
     O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner."),
     O("Or, if it's pouring: the Gulbenkian museums instead of the castle afternoon (until 18:00), red line from Alameda to São Sebastião, 2 stops", "€12", L.gulbenkian, "gulbenkian")
   ] };
@@ -613,7 +611,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
+    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 12, "14:50": 7, "17:45": 2 },
     "Sat Dec 19": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
     "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
   };
