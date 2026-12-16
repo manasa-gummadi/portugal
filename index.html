@@ -299,7 +299,6 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
   <section id="know">
     <h2>Know before you go</h2>
     <div class="weather">
-      <div class="wx"><span>Wed 16 · Coimbra → Lisbon</span><b class="num">59° / 46°</b><span>Rain, dry evening</span></div>
       <div class="wx"><span>Thu 17 · Lisbon</span><b class="num">61° / 53°</b><span>Mostly dry, rain at night</span></div>
       <div class="wx"><span>Fri 18 · Sintra</span><b class="num">60° / 57°</b><span>Cloudy, mostly dry</span></div>
       <div class="wx"><span>Sat 19 · Lisbon</span><b class="num">62° / 55°</b><span>Mostly dry, very windy</span></div>
@@ -540,31 +539,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const PF_HOME = I("Home: ferry back to Cais do Sodré and the green line to Alameda. Or the free Boca do Vento lift beside the restaurant (about 9:30–23:30) up to Almada, then taxis over the bridge, about 20 minutes (~€20–25 a car, est.).");
 
   // Wed: Porto → Lisbon with stops
-  const DRIVE_LIS = { d: "Wed Dec 16", p: "Porto → Lisbon via Coimbra, Nazaré, Óbidos", travel: true, items: [
-    at("8:15", M("Breakfast near the flat, then check out.")),
-    at("9:00", I("Driver pickup at the Porto flat. About 1h25 to Coimbra.")),
-    at("10:25", I("Coimbra: 2h30 stop, until 12:55.")),
-    at("10:30", tix("joanina", C("University of Coimbra: walk up to the old university, about 10 minutes. Mostly indoors; keep the courtyard short in the rain", "€16.50", L.uc))),
-    at("11:00", C("Joanina Library, first half of the group. The other half sees the palace halls and chapel.")),
-    at("11:40", C("Joanina Library, second half of the group. Swap: the first half sees the palace halls and chapel.")),
-    at("12:15", M("Quick lunch in Coimbra: the driver leaves at 12:55. Book a table for 10.")),
-    at("12:55", I("Drive to Nazaré, about 1h20.")),
-    at("14:16", C("Nazaré: 1-hour stop, until 15:16. The Sítio viewpoint and the lighthouse fort above Praia do Norte, home of the giant winter waves (never guaranteed)", "", L.nazare)),
-    O("If it's raining: the Surfer Wall inside the lighthouse fort, a gallery of big-wave surfboards (small fee, 10:00–18:00)."),
-    at("15:16", I("Drive to Óbidos, about 30 minutes.")),
-    at("15:48", I("Óbidos: 1h30 stop, until 17:18.")),
-    at("15:50", C("Rua Direita, the main street, decorated for Christmas, from the town gate up toward the castle.")),
-    at("16:00", tix("natal", O("Óbidos Vila Natal Christmas village, 16:00 session, if you get tickets. Mostly outdoors", "€12", L.natal))),
-    O("Instead of Vila Natal, or if it's pouring: Livraria de Santiago, a bookshop inside a church, and the tiled Igreja de Santa Maria, both just off Rua Direita."),
-    at("17:00", C("Ginjinha in a chocolate cup on Rua Direita, on the way out", "", "", "ginjinha")),
-    at("17:18", I("Drive to Lisbon, about 1 hour.")),
-    at("18:16", I("Dropped at the Lisbon flat, about 18:16.")),
-    at("20:00", M("Dinner near the flat.")),
-    O("If you have the energy: Wonderland Lisboa in Parque Eduardo VII (free, until 22:00), red line from Alameda to São Sebastião, 2 stops.")
-  ], alts: [
-    O("Instead of Vila Natal: walk part of the town walls, if it's dry and still light. No railings"),
-    O("If it's pouring: swap Nazaré for Alcobaça Monastery, about 20 minutes away and all indoors. Ask the driver", "€15", L.alcobaca)
-  ], warn: "Rain is forecast. Dark after about 17:15. The Nazaré viewpoint and the Óbidos walls are exposed." };
   const THU_CITY = { d: "Thu Dec 17", p: "Lisbon: Chiado, Baixa + Alfama", items: [
     at("9:30", I("Green line from Alameda to Baixa-Chiado, about 12 minutes.")),
     at("10:00", CARMO),
@@ -628,7 +602,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [DRIVE_LIS, "Coimbra, Nazaré, Óbidos, Lisbon by 18:15", "Pickup 9:00 at the flat"],
     [THU_CITY, "Chiado, Rossio, the castle, sunset", "Leave 9:30 · Alameda metro"],
     [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
@@ -636,11 +609,10 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [DRIVE_LIS, THU_CITY, SAT, FRI_BELEM, HOME_LIS];
+  const DAYS = [THU_CITY, SAT, FRI_BELEM, HOME_LIS];
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Wed Dec 16": { "15:50": 5, "16:00": 5, "17:00": 5 },
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:00": 8, "12:20": 3, "12:45": 10, "14:30": 7, "15:10": 6, "15:30": 7, "17:45": 2 },
     "Sat Dec 19": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
     "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
@@ -649,14 +621,12 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // ---------- booking timeline ----------
   const BOOK = [
-    { id: "natal", fixed: true, when: "Now", sub: "check for Dec 16", what: "Óbidos Vila Natal Christmas village, Wed Dec 16, 16:00 session", links: [["obidos.bol.pt", L.natal]], note: "Hourly sessions. Monday–Thursday last entry 17:00." },
     { id: "pena", when: "Now", sub: "fixed entry time", what: "Pena Palace, Fri Dec 18 (morning slot)", links: [["Parques de Sintra", L.pena]], note: "Essential (€20) or Full Tour (€45). Add the Moorish Castle (€15) on the same site if you want it." },
     { id: "regaleira", when: "Now", sub: "30-minute slots", what: "Quinta da Regaleira, Fri Dec 18 (about 14:30)", links: [["regaleira.pt", L.regaleira]], note: "Buying gives you a voucher. Then use '(Re)agendamento' on the same site to choose your time slot. English audio guide (€5) at the ticket office." },
     { id: "jeronimos", when: "Now", sub: "often sells out", what: "Jerónimos Monastery, Sat Dec 19 (9:30 opening)", links: [["Tickets", L.jeronimos]], note: "Buying gives you a voucher; then schedule your visit time on the same site. Closed Mondays." },
     { id: "tower", when: "Now", sub: "timed 30-minute slots", what: "Belém Tower, Sat Dec 19 (about 11:15)", links: [["Tickets", L.tower]], note: "Reopened in 2026; each slot takes about 60 people. Book one after Jerónimos; they're a 10-minute walk apart." },
-    { id: "joanina", when: "Now", sub: "fixed entry time", what: "Joanina Library, Coimbra, Wed Dec 16 (11:00 and 11:40 entries)", links: [["University of Coimbra", L.uc]], note: "€16.50 with the University and Science Museum. Tickets can't be exchanged." },
     { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Fri Dec 18", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
-    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant bookings: lunch in Coimbra (Dec 16), and Thursday dinner (Dec 17)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
+    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant booking: Thursday dinner (Dec 17)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
     { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Sat Dec 19, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
     { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
