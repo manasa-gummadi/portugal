@@ -518,7 +518,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const BERTRAND = O("Bertrand in Chiado, the world's oldest operating bookshop", "", "", "bertrand");
   const VIDA = O("A Vida Portuguesa in Chiado for classic Portuguese soaps, tinned fish and ceramics", "", L.vida, "vida-portuguesa");
     const COMERCIO = C("The Rua Augusta arch and the Christmas tree in Praça do Comércio.");
-  const BOLO = R("Coffee and bolo-rei, Portugal's Christmas cake, at Confeitaria Nacional", "", L.confeitaria, "bolo-rei");
   const LUZIA = C("Santa Luzia and Portas do Sol viewpoints, on the walk up to the castle", "", "", "santa-luzia");
   const CASTLE = C("São Jorge Castle and its views (last entry 17:30)", "€17", L.castle);
   const GRACA = C("Sunset from the Graça and Senhora do Monte viewpoints, about 15 minutes' walk from the castle", "", "", "graca");
@@ -543,16 +542,15 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("10:45", BERTRAND),
     VIDA,
     at("11:30", O("The São Pedro de Alcântara viewpoint", "", "", "sao-pedro")),
-    at("12:20", BOLO),
-    at("12:45", COMERCIO),
-    at("13:15", M("Lunch in Baixa.")),
-    at("14:15", TRAM28),
-    at("14:30", LUZIA),
-    at("14:50", CASTLE),
+    at("12:15", COMERCIO),
+    at("12:45", TRAM28),
+    at("13:00", M("Lunch in Alfama, near Portas do Sol. Book a table for 10.")),
+    at("14:15", LUZIA),
+    at("14:30", CASTLE),
     at("17:15", GRACA),
-    at("17:45", R("Home to rest: a taxi to the flat, about 10 minutes, or Tram 28 down to Martim Moniz and the green line to Alameda, 3 stops.")),
-    O("Instead of going home: Tram 28 down to Martim Moniz, then the Rossio Christmas market lit up at night (free, until 22:00). The green line from Rossio goes straight to Alameda."),
-    at("20:00", M("Dinner near the flat. Book a table for 10."))
+    at("17:45", I("Tram 28 down to Martim Moniz, then a few minutes' walk to Rossio.")),
+    at("18:15", M("Dinner at the Rossio Christmas market: food stalls, lit up at night (free entry, until 22:00).")),
+    I("Home: the green line from Rossio goes straight to Alameda, about 10 minutes.")
   ], alts: [
     tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
     O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00)", "€10", L.pantheon, "pantheon"),
@@ -600,7 +598,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [THU_CITY, "Chiado, Rossio, the castle, sunset", "Leave 9:30 · Alameda metro"],
+    [THU_CITY, "Chiado, the castle, sunset, Rossio market dinner", "Leave 9:30 · Alameda metro"],
     [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
@@ -611,7 +609,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:20": 10, "12:45": 10, "14:30": 2, "14:50": 7 },
+    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:30": 10, "12:15": 20, "12:45": 5, "14:15": 2, "14:30": 7 },
     "Sat Dec 19": { "9:30": 8, "10:45": 3, "11:15": 15, "12:00": 12, "12:45": 18, "14:00": 25, "16:00": 3 },
     "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
   };
@@ -624,7 +622,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "jeronimos", when: "Now", sub: "often sells out", what: "Jerónimos Monastery, Sat Dec 19 (9:30 opening)", links: [["Tickets", L.jeronimos]], note: "Buying gives you a voucher; then schedule your visit time on the same site. Closed Mondays." },
     { id: "tower", when: "Now", sub: "timed 30-minute slots", what: "Belém Tower, Sat Dec 19 (about 11:15)", links: [["Tickets", L.tower]], note: "Reopened in 2026; each slot takes about 60 people. Book one after Jerónimos; they're a 10-minute walk apart." },
     { id: "clube", when: "Now", sub: "best fado option for 10", what: "Clube de Fado dinner and show, Fri Dec 18", links: [["Clube de Fado", "https://www.clubedefado.pt/en/reservas/"]], note: "€78 per person. Groups of 10 book by phone, +351 218 852 704, or clubedefado@fadoandfood.pt." },
-    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant booking: Thursday dinner (Dec 17)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
+    { id: "meals", when: "Now", sub: "tables for 10", what: "Restaurant booking: Thursday lunch in Alfama (Dec 17)", links: [], note: "Groups of 10 rarely get walk-in tables, especially on weekends and during Vila Natal. Your Airbnb hosts can recommend places and call for you." },
     { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Sat Dec 19, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
     { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
