@@ -299,7 +299,6 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
   <section id="know">
     <h2>Know before you go</h2>
     <div class="weather">
-      <div class="wx"><span>Thu 17 · Lisbon</span><b class="num">61° / 53°</b><span>Mostly dry, rain at night</span></div>
       <div class="wx"><span>Fri 18 · Sintra</span><b class="num">60° / 57°</b><span>Cloudy, mostly dry</span></div>
       <div class="wx"><span>Sat 19 · Lisbon</span><b class="num">62° / 55°</b><span>Mostly dry, very windy</span></div>
       <div class="wx"><span>Sun 20 · Lisbon</span><b class="num">58° / 55°</b><span>Cloudy, dry, breezy</span></div>
@@ -495,7 +494,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     { id: "se-lisboa", img: "", name: "Lisbon Cathedral (Sé)", plan: "Lisbon · Alfama, on the walk up to the castle", cost: "Church free; cloister about €7 (est.)", text: "Lisbon's 12th-century cathedral, built like a fortress, at the foot of Alfama. Tourist visits Monday to Saturday; closed to visitors on Sundays." },
     { id: "pantheon", img: "", name: "National Pantheon", plan: "Lisbon · Alfama day", cost: "€10", text: "A white domed church where Portugal's national figures, including the fado singer Amália Rodrigues, are buried. The terrace around the dome has wide views over Alfama and the river. Closed Mondays." },
     { id: "maat", en: "English website", img: "", name: "MAAT", plan: "Lisbon · Belém day", cost: "€16", text: "A museum of art, architecture and technology in a curved, tiled building on the river at Belém. You can walk over its roof for free. Closed Tuesdays." },
-    { id: "gulbenkian", en: "English website", img: "", name: "Calouste Gulbenkian Museum", plan: "Lisbon · Thursday, if it rains", cost: "€12 for the Modern Collection; closed Tuesdays", text: "Two museums in one garden, 2 stops from your flat on the red line (São Sebastião). The Modern Collection (CAM), in a new Kengo Kuma building, stays open until 21:00 on Saturdays. The Founder's Collection, a superb private collection from Egyptian art to Lalique jewellery, reopened in July 2026 and closes at 18:00, so it makes a good rainy-day swap on another day." },
+    { id: "gulbenkian", en: "English website", img: "", name: "Calouste Gulbenkian Museum", plan: "Lisbon · a rainy-day option", cost: "€12 for the Modern Collection; closed Tuesdays", text: "Two museums in one garden, 2 stops from your flat on the red line (São Sebastião). The Modern Collection (CAM), in a new Kengo Kuma building, stays open until 21:00 on Saturdays. The Founder's Collection, a superb private collection from Egyptian art to Lalique jewellery, reopened in July 2026 and closes at 18:00, so it makes a good rainy-day swap on another day." },
     { id: "cristo-rei", img: "", name: "Cristo Rei", plan: "Lisbon · Saturday, across the river", cost: "€10 to go up (at the door only); base viewpoint free", text: "The giant statue of Christ in Almada, with a lift to a high viewing terrace. Open daily 10:00–18:00, so go before dinner at Ponto Final; it's a short bus or taxi ride from the Cacilhas ferry." },
     { id: "santa-luzia", img: "", name: "Santa Luzia and Portas do Sol viewpoints", plan: "Lisbon · Alfama day", cost: "Free", text: "Two neighbouring terraces on the climb from the cathedral to the castle. Santa Luzia has tiled walls and a vine-covered pergola; Portas do Sol looks straight down over Alfama's rooftops to the river. Tram 28 stops beside both." },
     { id: "mexicana", img: "", name: "Pastelaria Mexicana", plan: "Lisbon · any morning, on your street", cost: "Café prices", text: "A listed pastry shop at Av. Guerra Junqueiro 30C, a few doors from your Lisbon flat, with its 1960s modernist interior intact. It bakes its own pastries, including bolo-rei at Christmas. Open daily 7:30–22:00." },
@@ -533,29 +532,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   ];
 
   // Wed: Porto → Lisbon with stops
-  const THU_CITY = { d: "Thu Dec 17", p: "Lisbon: Chiado, Baixa + Alfama", items: [
-    at("9:30", I("Green line from Alameda to Baixa-Chiado, about 12 minutes.")),
-    at("10:00", CARMO),
-    at("10:45", BERTRAND),
-    VIDA,
-    at("11:15", O("The São Pedro de Alcântara viewpoint", "", "", "sao-pedro")),
-    at("11:45", COMERCIO),
-    at("12:10", TRAM28),
-    at("12:25", LUZIA),
-    at("12:40", CASTLE),
-    at("14:00", M("Lunch at Cantinho do Aziz in Mouraria, booked for 14:00. Mozambican food, a walk down from the castle.")),
-    at("15:30", R("Rest at the flat: green line from Martim Moniz to Alameda, 3 stops.")),
-    at("16:50", I("Taxi from the flat to Graça, about 10 minutes.")),
-    at("17:15", GRACA),
-    at("17:45", I("Tram 28 down to Martim Moniz, then a few minutes' walk to Rossio.")),
-    at("18:30", M("Dinner at the Rossio Christmas market: food stalls, lit up at night (free entry, until 22:00).")),
-    I("Home: the green line from Rossio goes straight to Alameda, about 10 minutes.")
-  ], alts: [
-    tix("tastelisboa", O("Instead of the morning: a Taste of Lisboa food walk (private group on request)", "from €99", L.tastelisboa)),
-    O("National Pantheon and its dome terrace (Tue–Sun 10:00–17:00)", "€10", L.pantheon, "pantheon"),
-    O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner."),
-    O("Or, if it's pouring: the Gulbenkian museums instead of the castle (until 18:00), red line from Alameda to São Sebastião, 2 stops", "€12", L.gulbenkian, "gulbenkian")
-  ] };
   const FRI_BELEM = { d: "Sat Dec 19", p: "Lisbon: Belém, LX Factory + flea market", items: BELEM_AM.concat([
     at("12:45", I("Tram 15 or taxis to LX Factory, about 10 minutes.")),
     at("13:00", C("LX Factory, with lunch there: the Ler Devagar bookshop in an old printing hall, plus shops, street art and plenty of places to eat", "", "", "lx-factory")),
@@ -594,18 +570,16 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [THU_CITY, "Chiado, the castle, Mouraria lunch, sunset, Rossio market dinner", "Leave 9:30 · Alameda metro"],
     [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, flea market", "Leave 8:45 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [THU_CITY, SAT, FRI_BELEM, HOME_LIS];
+  const DAYS = [SAT, FRI_BELEM, HOME_LIS];
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:15": 10, "11:45": 20, "12:10": 5, "12:25": 2, "12:40": 7, "14:00": 12, "15:30": 3 },
     "Sat Dec 19": { "9:15": 8, "10:00": 3, "11:30": 15, "12:15": 12 },
     "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
   };
@@ -615,7 +589,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const BOOK = [
     { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
-    { id: "tastelisboa", when: "Optional", sub: "private groups on request", what: "Taste of Lisboa food walk, Thu Dec 17 morning", links: [["Taste of Lisboa", L.tastelisboa], ["Private group request", L.tastelisboaPrivate]], note: "Lisbon Roots or Lisbon Market walks from €99. Replaces the Thursday morning." },
     { id: "sintrapalace", when: "Optional", sub: "", what: "National Palace of Sintra, Fri Dec 18 (instead of the Moorish Castle)", links: [["Parques de Sintra", L.pena]], note: "€20." },
     { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Fri Dec 18 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€20 palace and gardens. On the Sintra train line at Queluz-Belas." }
   ];
