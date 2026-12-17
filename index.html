@@ -556,19 +556,17 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     O("If it's pouring: swap the castle and the sunset viewpoints for the Pantheon, then go on to dinner."),
     O("Or, if it's pouring: the Gulbenkian museums instead of the castle (until 18:00), red line from Alameda to São Sebastião, 2 stops", "€12", L.gulbenkian, "gulbenkian")
   ] };
-  const FRI_BELEM = { d: "Sat Dec 19", p: "Lisbon: Belém + Cacilhas", items: BELEM_AM.concat([
-    at("13:00", O("MAAT, the riverside art and architecture museum; walking over its curved roof is free (closed Tuesdays). Good if it rains", "€16", L.maat, "maat")),
-    at("14:15", O("LX Factory on the way back, for the Ler Devagar bookshop in an old printing hall, plus shops and street art", "", "", "lx-factory")),
-    at("15:00", M("Late lunch at Time Out Market by Cais do Sodré", "", L.timeout)),
-    at("16:00", I("Ferry from Cais do Sodré to Cacilhas, about 10 minutes.")),
-    at("16:20", O("Cristo Rei, a short bus or taxi ride from the ferry (open until 18:00)", "€10", "", "cristo-rei")),
-    at("17:15", C("Sunset over the river", "", "", "cacilhas")),
-    at("17:45", I("Ferry back to Cais do Sodré, about 10 minutes.")),
-    at("18:30", M("Dinner near Cais do Sodré, or near the flat: green line to Alameda, about 15 minutes."))
+  const FRI_BELEM = { d: "Sat Dec 19", p: "Lisbon: Belém, LX Factory + flea market", items: BELEM_AM.concat([
+    at("12:45", I("Tram 15 or taxis to LX Factory, about 10 minutes.")),
+    at("13:00", C("LX Factory, with lunch there: the Ler Devagar bookshop in an old printing hall, plus shops, street art and plenty of places to eat", "", "", "lx-factory")),
+    at("14:15", I("Taxis to Campo de Santa Clara, about 20 minutes.")),
+    at("14:35", C("Feira da Ladra flea market, behind São Vicente de Fora. Stalls start packing up from about 16:00", "free", "https://www.visitlisboa.com/en/events/feira-da-ladra-flea-market")),
+    at("16:00", R("Home to rest: a taxi to the flat, about 10 minutes.")),
+    at("19:30", M("Dinner near the flat."))
   ]), alts: [
-    O("If people are tired: skip LX Factory and rest at the flat after lunch (green line, about 15 minutes each way) before the 16:00 ferry."),
-    O("If it's pouring: skip the ferry and eat by Cais do Sodré.")
-  ], warn: "Very windy forecast, with gusts over 30 mph. The riverfront and the ferry are exposed." };
+    O("If people are tired: skip LX Factory and have lunch near the flea market instead."),
+    O("If it's pouring: MAAT, the riverside art and architecture museum by Belém, instead of the flea market (closed Tuesdays)", "€16", L.maat, "maat")
+  ], warn: "Very windy forecast, with gusts over 30 mph. The Belém riverfront and the flea market square are exposed." };
 
   // both plans
   const SAT = { d: "Fri Dec 18", p: "Sintra", items: [
@@ -598,7 +596,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const META = [
     [THU_CITY, "Chiado, the castle, Mouraria lunch, sunset, Rossio market dinner", "Leave 9:30 · Alameda metro"],
     [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
-    [FRI_BELEM, "Belém, LX Factory, Cacilhas sunset", "Leave 8:45 · Alameda metro"],
+    [FRI_BELEM, "Belém, LX Factory, flea market", "Leave 8:45 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
@@ -608,7 +606,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
     "Thu Dec 17": { "10:00": 4, "10:45": 4, "A Vida Portuguesa": 2, "11:15": 10, "11:45": 20, "12:10": 5, "12:25": 2, "12:40": 7, "14:00": 12, "15:30": 3 },
-    "Sat Dec 19": { "9:15": 8, "10:00": 3, "11:30": 15, "12:15": 12, "13:00": 18, "14:15": 25, "16:00": 3 },
+    "Sat Dec 19": { "9:15": 8, "10:00": 3, "11:30": 15, "12:15": 12 },
     "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
   };
   DAYS.forEach(d => { const m = WALK[d.d] || {}; d.items = d.items.map(i => { const k = Object.keys(m).find(k => k === i.tm || (!i.tm && i.t.startsWith(k))); return k ? Object.assign({}, i, { w: m[k] }) : i; }); });
