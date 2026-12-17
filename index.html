@@ -540,9 +540,10 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("16:00", R("Home to rest: a taxi to the flat, about 10 minutes.")),
     at("19:30", M("Dinner near the flat."))
   ]), alts: [
+    O("If the Belém train isn't running: a taxi or Uber from the flat, about 20 minutes, or tram 15E from Praça da Figueira."),
     O("If people are tired: skip LX Factory and have lunch near the flea market instead."),
     O("If it's pouring: MAAT, the riverside art and architecture museum by Belém, instead of the flea market (closed Tuesdays)", "€16", L.maat, "maat")
-  ], warn: "Very windy forecast, with gusts over 30 mph. The Belém riverfront and the flea market square are exposed." };
+  ], warn: "Partial train strikes on Lisbon's urban lines from today, so the Belém train may not run. Very windy forecast too, with gusts over 30 mph; the Belém riverfront and the flea market square are exposed." };
 
   // both plans
   const SAT = { d: "Fri Dec 18", p: "Sintra", items: [
@@ -559,9 +560,10 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("20:00", FADO),
     HOME_ALFAMA
   ], alts: [
+    O("If the trains aren't running: Uber, Bolt or taxis (3 cars) straight to Pena, about 30–40 minutes. Book the ride back early."),
     O("Instead of the Moorish Castle: the National Palace of Sintra in town", "€20", L.pena),
     O("Rainy-day backup: Queluz Palace, on the Sintra line at Queluz-Belas station", "€20", L.queluz, "queluz")
-  ], warn: "In storms, Parques de Sintra can close Pena and the Moorish Castle at short notice, and fog often hides the views, so check its site and the forecast that morning." };
+  ], warn: "Train strike today: Sintra line trains are cut to about a quarter of normal service, mostly at rush hour. Check cp.pt before leaving. In storms, Parques de Sintra can close Pena and the Moorish Castle at short notice, so check its site that morning." };
   const HOME_LIS = { d: "Sun Dec 20", p: "Lisbon → Atlanta", travel: true, items: [
     at("7:30", M("Breakfast at Pastelaria Mexicana when it opens, a few doors up the street at No. 30C", "", "", "mexicana")),
     at("8:45", I("Check out and leave for the airport, giving you about 3 hours there: it's crowded, 10 of you are checking bags, and the new EU exit check adds time. The red line from Alameda goes direct (about 20 minutes), or three taxis take about 10 minutes for under €10 each", "€1.90", L.metro)),
