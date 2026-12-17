@@ -531,9 +531,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("11:30", (C("Belém Tower, 11:30 entry (booked)", "€15", L.tower))),
     at("12:15", O("Monument to the Discoveries and its rooftop view", "€10", L.padrao))
   ];
-  const PF_WALK = I("Walk along the waterfront to Ponto Final, about 15 minutes: unlit and slippery in rain, so use phone torches.");
-  const PF_DINNER = M("Dinner at Ponto Final on the pier, with the city lights and the bridge across the water. Book by phone (936 869 031), mention you're 10, ask about indoor tables if it rains, and dress warm", "", "", "cacilhas");
-  const PF_HOME = I("Home: ferry back to Cais do Sodré and the green line to Alameda. Or the free Boca do Vento lift beside the restaurant (about 9:30–23:30) up to Almada, then taxis over the bridge, about 20 minutes (~€20–25 a car, est.).");
 
   // Wed: Porto → Lisbon with stops
   const THU_CITY = { d: "Thu Dec 17", p: "Lisbon: Chiado, Baixa + Alfama", items: [
@@ -566,13 +563,12 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     at("16:00", I("Ferry from Cais do Sodré to Cacilhas, about 10 minutes.")),
     at("16:20", O("Cristo Rei, a short bus or taxi ride from the ferry (open until 18:00)", "€10", "", "cristo-rei")),
     at("17:15", C("Sunset over the river", "", "", "cacilhas")),
-    at("18:45", PF_WALK),
-    at("19:00", PF_DINNER),
-    PF_HOME
+    at("17:45", I("Ferry back to Cais do Sodré, about 10 minutes.")),
+    at("18:30", M("Dinner near Cais do Sodré, or near the flat: green line to Alameda, about 15 minutes."))
   ]), alts: [
     O("If people are tired: skip LX Factory and rest at the flat after lunch (green line, about 15 minutes each way) before the 16:00 ferry."),
     O("If it's pouring: skip the ferry and eat by Cais do Sodré.")
-  ], warn: "Very windy forecast, with gusts over 30 mph. The riverfront, the ferry and the walk to Ponto Final are exposed." };
+  ], warn: "Very windy forecast, with gusts over 30 mph. The riverfront and the ferry are exposed." };
 
   // both plans
   const SAT = { d: "Fri Dec 18", p: "Sintra", items: [
@@ -602,7 +598,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const META = [
     [THU_CITY, "Chiado, the castle, Mouraria lunch, sunset, Rossio market dinner", "Leave 9:30 · Alameda metro"],
     [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
-    [FRI_BELEM, "Belém, LX Factory, Cacilhas, Ponto Final", "Leave 8:45 · Alameda metro"],
+    [FRI_BELEM, "Belém, LX Factory, Cacilhas sunset", "Leave 8:45 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
@@ -619,7 +615,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // ---------- booking timeline ----------
   const BOOK = [
-    { id: "pontofinal1", when: "Now", sub: "phone only", what: "Ponto Final dinner in Cacilhas, Sat Dec 19, 19:00", links: [["About Ponto Final", "#g-cacilhas"]], note: "Call 936 869 031, or ask your Airbnb host to call." },
     { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
     { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
     { id: "tastelisboa", when: "Optional", sub: "private groups on request", what: "Taste of Lisboa food walk, Thu Dec 17 morning", links: [["Taste of Lisboa", L.tastelisboa], ["Private group request", L.tastelisboaPrivate]], note: "Lisbon Roots or Lisbon Market walks from €99. Replaces the Thursday morning." },
