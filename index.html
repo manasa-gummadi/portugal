@@ -299,7 +299,7 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
       <div class="panel">
         <h3>Getting around</h3>
         <ul class="plain">
-          <li><b>Lisbon transit</b>: a 24-hour Carris/Metro/CP ticket is €11.40 and covers the Sintra train. A <a href="https://shop.visitlisboa.com/products/lisboa-card" target="_blank" rel="noopener">72-hour Lisboa Card</a> (€62) also covers the castle, Jerónimos, Belém Tower and Tram 28. On this plan it saves only about €10 each, more if you add museums.</li>
+          <li><b>Lisbon transit</b>: a ride is €1.90, or €1.72 with Zapping credit; a 24-hour Carris/Metro ticket is €7.25 and pays off at about 5 rides. Skip the €11.40 version with CP trains: Lisbon's suburban trains have strike cancellations from Dec 18 to 23, so use taxis, Uber, trams or the metro. A <a href="https://shop.visitlisboa.com/products/lisboa-card" target="_blank" rel="noopener">72-hour Lisboa Card</a> (€62) also covers the castle, Jerónimos, Belém Tower and Tram 28. On this plan it saves only about €10 each, more if you add museums.</li>
           <li><b>Transit cards</b>: everyone needs their own; one card can't pay for the group. <b>Porto</b>: a blue Andante card (€0.60) from the ticket machines at the airport metro station, loaded with a Z4 ride for the airport and Z2 rides in town, or a 24-hour Andante Tour pass. <b>Lisbon</b>: a navegante occasional card (€0.50) from the machines at any metro station, such as Oriente or the airport, loaded with Zapping credit or the 24-hour ticket. A Lisbon card holds one kind of ticket at a time, so use up the Zapping credit before loading a 24-hour ticket.</li>
           <li><b>Rides</b>: for 10 people, plan on three Ubers, Bolts or taxis. In Lisbon a ride home from Alfama or Chiado is about 10 minutes and under €10 a car.</li>
         </ul>
@@ -513,7 +513,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const FADO = (M("Dinner and fado at Clube de Fado, booked for all 10. Tasca do Chico is free but tiny and takes no reservations, so it only works in groups of 2–4", "€78 / free", L.clube, "fado"));
   const HOME_ALFAMA = I("Home: a taxi from Alfama is about 10 minutes and under €10 a car, or the metro until about 1:00.");
   const BELEM_AM = [
-    at("8:45", I("Green line from Alameda to Cais do Sodré (about 15 minutes), then the train to Belém (about 7 minutes) or tram 15.")),
+    at("8:45", I("Green line from Alameda to Cais do Sodré (about 15 minutes), then the train to Belém (about 7 minutes) or tram 15. Train strike: the Belém train will likely be cancelled, so take tram 15E, or 3 taxis or Ubers from the flat, about 20 minutes.")),
     at("9:15", R("Coffee and the original custard tarts at Pastéis de Belém, next to the monastery. Sit in the tiled rooms inside", "~€1.40", L.pasteis, "pasteis")),
     at("10:00", (C("Jerónimos Monastery cloister, 10:00 entry (booked)", "€18", L.jeronimos))),
     at("11:30", (C("Belém Tower, 11:30 entry (booked)", "€15", L.tower))),
@@ -537,7 +537,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   // both plans
   const HOME_LIS = { d: "Sun Dec 20", p: "Lisbon → Atlanta", travel: true, items: [
     at("7:30", M("Breakfast at Pastelaria Mexicana when it opens, a few doors up the street at No. 30C", "", "", "mexicana")),
-    at("8:45", I("Check out and leave for the airport, giving you about 3 hours there: it's crowded, 10 of you are checking bags, and the new EU exit check adds time. The red line from Alameda goes direct (about 20 minutes), or three taxis take about 10 minutes for under €10 each", "€1.90", L.metro)),
+    at("8:45", I("Check out and leave for the airport, giving you about 3 hours there: it's crowded, 10 of you are checking bags, and the new EU exit check adds time. The red line from Alameda goes direct (about 20 minutes), or three taxis take about 10 minutes for under €10 each. The metro isn't on strike", "€1.90", L.metro)),
     at("12:20", I("Flight home."))
   ] };
 
