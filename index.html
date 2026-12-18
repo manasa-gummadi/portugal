@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portugal, Dec 12–20</title>
-<meta name="claude:search" content="A day-by-day itinerary for a group trip to Porto, the Douro Valley and Lisbon in December. Readers open each day for a timed plan, then check stays, the booking list, prices and places to see. Photo cards with a sticky section bar. Also a travel planner or trip schedule.">
+<meta name="claude:search" content="A day-by-day itinerary for a group trip to Porto, the Douro Valley and Lisbon in December. Readers open each day for a timed plan, then check stays and places to see. Photo cards with a sticky section bar. Also a travel planner or trip schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
@@ -242,8 +242,6 @@ section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 12
 .tag-opt { background: var(--line); color: var(--muted); }
 .tag-food { background: var(--ok-soft); color: var(--ok); }
 .tag-rest { background: var(--sun-soft); color: var(--ink); }
-.tag-tix { background: var(--warn-soft); color: var(--warn); text-decoration: none; }
-.tag-tix.done { background: var(--ok-soft); color: var(--ok); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .day li .cost { font-size: 0.84rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--sun-soft); padding: 1px 8px; border-radius: 999px; }
 .day .gem { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
@@ -280,7 +278,7 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
 
   <div class="controls sticky bar" id="controls">
     <nav class="jump" aria-label="Sections">
-      <a href="#days">Days</a><a href="#book">Booking</a><a href="#know">Know before you go</a><a href="#places">Places</a><a href="#gems">Gems</a>
+      <a href="#days">Days</a><a href="#know">Know before you go</a><a href="#places">Places</a><a href="#gems">Gems</a>
     </nav>
   </div>
 
@@ -290,20 +288,13 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
     <div class="days" id="dayList"></div>
   </section>
 
-  <section id="book">
-    <h2>Booking list</h2>
-    <div class="book" id="bookList"></div>
-    <p class="note" id="bookCount"></p>
-  </section>
-
   <section id="know">
     <h2>Know before you go</h2>
     <div class="weather">
-      <div class="wx"><span>Fri 18 · Sintra</span><b class="num">60° / 57°</b><span>Cloudy, mostly dry</span></div>
-      <div class="wx"><span>Sat 19 · Lisbon</span><b class="num">62° / 55°</b><span>Mostly dry, very windy</span></div>
-      <div class="wx"><span>Sun 20 · Lisbon</span><b class="num">58° / 55°</b><span>Cloudy, dry, breezy</span></div>
+      <div class="wx"><span>Sat 19 · Lisbon</span><b class="num">61° / 55°</b><span>Mostly dry, very windy</span></div>
+      <div class="wx"><span>Sun 20 · Lisbon</span><b class="num">59° / 55°</b><span>Cloudy, dry, breezy</span></div>
     </div>
-    <p class="note">Forecast from Dec 16, °F. Sunset about 5:05 pm in Porto, 5:15 pm in Lisbon.</p>
+    <p class="note">Forecast from Dec 18, °F. Sunset about 5:15 pm in Lisbon.</p>
     <div class="grid2">
       <div class="panel">
         <h3>Getting around</h3>
@@ -508,8 +499,6 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   const C = K("core"), O = K("opt"), M = K("food"), R = K("rest");
   // at("13:00", item) puts a time in the left-hand column
   const at = (tm, x) => Object.assign({}, x, { tm });
-  // tix("id", item) marks a ticket to buy ahead; id matches a BOOK item
-  const tix = (b, x) => Object.assign({}, x, { b });
 
 
   // Lisbon pieces shared by both plans (times are set per day)
@@ -543,27 +532,9 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     O("If the Belém train isn't running: a taxi or Uber from the flat, about 20 minutes, or tram 15E from Praça da Figueira."),
     O("If people are tired: skip LX Factory and have lunch near the flea market instead."),
     O("If it's pouring: MAAT, the riverside art and architecture museum by Belém, instead of the flea market (closed Tuesdays)", "€16", L.maat, "maat")
-  ], warn: "Partial train strikes on Lisbon's urban lines from today, so the Belém train may not run. Very windy forecast too, with gusts over 30 mph; the Belém riverfront and the flea market square are exposed." };
+  ], warn: "Train strike: Lisbon's suburban trains, including the Belém line, have heavy cancellations today with no minimum service. Take a taxi or Uber, or tram 15E. Very windy forecast too, with gusts over 30 mph; the Belém riverfront and the flea market square are exposed." };
 
   // both plans
-  const SAT = { d: "Fri Dec 18", p: "Sintra", items: [
-    at("8:15", I("Green line from Alameda to Rossio (about 10 minutes), then the train to Sintra, about 40 minutes. A 24-hour Carris/Metro/CP ticket covers both", "€11.40 / day", L.cpLis)),
-    at("9:15", I("Up to Pena: three taxis or Ubers, about 10 minutes. The 434 bus queue can take 30+ minutes.")),
-    at("10:00", (C("Pena Palace 'Essential' visit at a fixed entry time; allow about 3 hours with the walk up through the park", "€20", L.pena))),
-    at("12:30", O("Moorish Castle walls (same ticket site). Adds about an hour, so book Regaleira for about 15:30 instead", "€15", L.pena)),
-    at("13:30", M("Lunch in Sintra's old town.")),
-    at("14:15", R("Travesseiros and queijadas at Piriquita on Rua das Padarias", "", L.piriquita, "piriquita")),
-    at("14:30", (C("Quinta da Regaleira and its initiation well, a 10-minute walk from the old town. English audio guide €5 at the ticket office", "€20", L.regaleira, "regaleira-well"))),
-    at("16:30", I("Train back from Sintra to Rossio, about 40 minutes, then the green line to Alameda.")),
-    at("17:30", R("Rest at the flat.")),
-    at("19:30", I("Taxi from the flat to Clube de Fado in Alfama, about 15 minutes.")),
-    at("20:00", FADO),
-    HOME_ALFAMA
-  ], alts: [
-    O("If the trains aren't running: Uber, Bolt or taxis (3 cars) straight to Pena, about 30–40 minutes. Book the ride back early."),
-    O("Instead of the Moorish Castle: the National Palace of Sintra in town", "€20", L.pena),
-    O("Rainy-day backup: Queluz Palace, on the Sintra line at Queluz-Belas station", "€20", L.queluz, "queluz")
-  ], warn: "Train strike today: Sintra line trains are cut to about a quarter of normal service, mostly at rush hour. Check cp.pt before leaving. In storms, Parques de Sintra can close Pena and the Moorish Castle at short notice, so check its site that morning." };
   const HOME_LIS = { d: "Sun Dec 20", p: "Lisbon → Atlanta", travel: true, items: [
     at("7:30", M("Breakfast at Pastelaria Mexicana when it opens, a few doors up the street at No. 30C", "", "", "mexicana")),
     at("8:45", I("Check out and leave for the airport, giving you about 3 hours there: it's crowded, 10 of you are checking bags, and the new EU exit check adds time. The red line from Alameda goes direct (about 20 minutes), or three taxis take about 10 minutes for under €10 each", "€1.90", L.metro)),
@@ -572,61 +543,18 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   // one-line summary and start for each day
   const META = [
-    [SAT, "Pena, Regaleira, fado dinner", "Leave 8:15 · Alameda metro"],
     [FRI_BELEM, "Belém, LX Factory, flea market", "Leave 8:45 · Alameda metro"],
     [HOME_LIS, "Breakfast, airport, flight at 12:20", "Leave the flat 8:45"]
   ];
   META.forEach(([d, sum, start]) => Object.assign(d, { sum, start }));
 
-  const DAYS = [SAT, FRI_BELEM, HOME_LIS];
+  const DAYS = [FRI_BELEM, HOME_LIS];
 
   // minutes on foot from the previous stop, by day and start time (or start of the text for untimed items)
   const WALK = {
-    "Sat Dec 19": { "9:15": 8, "10:00": 3, "11:30": 15, "12:15": 12 },
-    "Fri Dec 18": { "12:30": 15, "14:15": 3, "16:30": 25 }
+    "Sat Dec 19": { "9:15": 8, "10:00": 3, "11:30": 15, "12:15": 12 }
   };
   DAYS.forEach(d => { const m = WALK[d.d] || {}; d.items = d.items.map(i => { const k = Object.keys(m).find(k => k === i.tm || (!i.tm && i.t.startsWith(k))); return k ? Object.assign({}, i, { w: m[k] }) : i; }); });
-
-  // ---------- booking timeline ----------
-  const BOOK = [
-    { id: "strikes", when: "By Dec 14", sub: "none announced", what: "Check for transit strikes", links: [["transitoagora.pt", "https://transitoagora.pt/greves"]], note: "" },
-    { id: "lisboacard", each: true, when: "Optional, anytime", sub: "", what: "72-hour Lisboa Card (€62)", links: [["visitlisboa", "https://shop.visitlisboa.com/products/lisboa-card"]], note: "Covers Lisbon transit (including Tram 28), the Sintra train, the castle, Jerónimos and Belém Tower. On this plan it saves about €10 each. Jerónimos and the Tower still need time slots; check the card's instructions for the order of steps." },
-    { id: "sintrapalace", when: "Optional", sub: "", what: "National Palace of Sintra, Fri Dec 18 (instead of the Moorish Castle)", links: [["Parques de Sintra", L.pena]], note: "€20." },
-    { id: "queluz", when: "Optional", sub: "15% off online 3+ days ahead", what: "Queluz Palace, Fri Dec 18 (rainy-day backup)", links: [["Parques de Sintra", L.queluz]], note: "€20 palace and gardens. On the Sintra train line at Queluz-Belas." }
-  ];
-  const BK_KEY = "portugal-trip-booked";
-  function loadBooked() { try { return JSON.parse(localStorage.getItem(BK_KEY) || "{}") || {}; } catch (e) { return {}; } }
-  function saveBooked(v) { try { localStorage.setItem(BK_KEY, JSON.stringify(v)); } catch (e) { /* storage unavailable: ticks last for this visit only */ } }
-  let booked = loadBooked();
-
-  function dueTag(b) {
-    const m = /^By (Nov|Dec) (\d+)/.exec(b.when); if (!m) return "";
-    const due = new Date(2026, m[1] === "Nov" ? 10 : 11, +m[2]), now = new Date(); now.setHours(0, 0, 0, 0);
-    const left = Math.round((due - now) / 864e5);
-    return left < 0 ? '<span class="due">Past due</span>' : left === 0 ? '<span class="due">Due today</span>' : left <= 10 ? `<span class="due">Due in ${left} day${left === 1 ? "" : "s"}</span>` : "";
-  }
-  function renderBook() {
-    const list = BOOK;
-    document.getElementById("bookList").innerHTML = list.map(b => {
-      const done = b.booked || !!booked[b.id];
-      const links = b.links.map(([t, u]) => `<a href="${u}"${u.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(t)}</a>`).join("");
-      const box = b.booked ? `<span class="bk-ok" aria-label="Booked">✓</span>` : `<input type="checkbox" id="bk-${b.id}" data-id="${b.id}"${done ? " checked" : ""} aria-label="Booked: ${esc(b.what)}">`;
-      const badges = (b.booked ? '<span class="lvl ok">Booked</span>' : "") + (b.each ? '<span class="lvl">Each person</span>' : "")
-        + (done ? "" : dueTag(b));
-      return `<div class="bk${done ? " done" : ""}${b.fixed ? " fixed" : ""}">
-        ${box}
-        <label class="when"${b.booked ? "" : ` for="bk-${b.id}"`}>${esc(b.when)}${b.sub ? `<span>${esc(b.sub)}</span>` : ""}</label>
-        <div class="what">${badges ? `<div class="badges">${badges}</div>` : ""}<b>${esc(b.what)}</b><div class="links">${links}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ""}</div>
-      </div>`;
-    }).join("");
-    const n = list.filter(b => b.booked || booked[b.id]).length;
-    document.getElementById("bookCount").textContent = `${n} of ${list.length} done. Your ticks save on this device only.`;
-  }
-  document.getElementById("bookList").addEventListener("change", e => {
-    const cb = e.target.closest("input[data-id]"); if (!cb) return;
-    if (cb.checked) booked[cb.dataset.id] = true; else delete booked[cb.dataset.id];
-    saveBooked(booked); renderBook(); renderDays();
-  });
 
   // ---------- helpers ----------
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -681,8 +609,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
   }
 
   const TAG = { core: "Core", opt: "Optional", food: "Meal", rest: "Break" };
-  const tixTag = b => booked[b] ? `<a class="tag tag-tix done" href="#book">Booked</a>` : `<a class="tag tag-tix" href="#book">Book ahead</a>`;
-  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}${i.w ? `<span class="wk">${i.w} min walk</span>` : ""}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.b ? tixTag(i.b) : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
+  const li = (i, timed) => `<li>${timed ? `<span class="tm">${esc(i.tm || "")}${i.w ? `<span class="wk">${i.w} min walk</span>` : ""}</span>` : ""}<div class="txt">${i.k ? `<span class="tag tag-${i.k}">${TAG[i.k]}</span>` : ""}${i.u ? `<a href="${i.u}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}${i.g && GEM[i.g] ? `<button type="button" class="more" data-gem="${i.g}" aria-expanded="false">About</button>` : ""}${i.u && EN_BY_URL[i.u] && EN_BY_URL[i.u][0] !== "y" ? `<span class="en"><span class="en-${EN_BY_URL[i.u][0]}">${EN_LABEL[EN_BY_URL[i.u][0]]}</span> ${esc(EN_BY_URL[i.u][1])}</span>` : ""}${i.g && GEM[i.g] ? `<div class="gem-pop" hidden></div>` : ""}</div>${i.c ? `<span class="cost">${esc(i.c)}</span>` : ""}</li>`;
   const isoOf = x => "2026-12-" + x.d.match(/\d+$/)[0].padStart(2, "0");
   const TODAY = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
   let openDays = null;
@@ -747,7 +674,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
     }).join("");
   }
 
-  function renderPlan() { renderBook(); renderDays(); }
+  function renderPlan() { renderDays(); }
 
   renderDests(); renderGems(); renderPlan(); renderCredits();
   if (typeof location !== "undefined" && /^#d-/.test(location.hash)) openDay(location.hash.slice(3), true);
