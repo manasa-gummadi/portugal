@@ -278,7 +278,7 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
 
   <div class="controls sticky bar" id="controls">
     <nav class="jump" aria-label="Sections">
-      <a href="#days">Days</a><a href="#know">Know before you go</a><a href="#places">Places</a><a href="#gems">Gems</a>
+      <a href="#days">Days</a><a href="#know">Know before you go</a><a href="#places">Places</a>
     </nav>
   </div>
 
@@ -319,11 +319,6 @@ details ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; fon
   <section id="places">
     <h2>Places</h2>
     <div id="destList"></div>
-  </section>
-
-  <section id="gems">
-    <h2>Hidden gems</h2>
-    <div id="gemList"></div>
   </section>
 
   <section id="sources">
@@ -676,7 +671,7 @@ const CREDIT2 = {"capela-almas": ["Diego Delso", "CC BY-SA 3.0", "https://creati
 
   function renderPlan() { renderDays(); }
 
-  renderDests(); renderGems(); renderPlan(); renderCredits();
+  renderDests(); renderPlan(); renderCredits();
   if (typeof location !== "undefined" && /^#d-/.test(location.hash)) openDay(location.hash.slice(3), true);
 })();
 </script>
